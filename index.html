@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo AZ-305 — Azure Fundamentals & Design</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --azure: #0078d4;
+    --azure-dark: #004578;
+    --azure-light: #c7e0f4;
+    --accent: #ffb900;
+    --accent2: #00b7c3;
+    --danger: #d13438;
+    --success: #107c10;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface2: #f0f4f8;
+    --text: #1a2433;
+    --text-muted: #5a6a7e;
+    --border: #dde3ea;
+    --shadow: 0 2px 16px rgba(0,120,212,0.08);
+    --shadow-hover: 0 8px 32px rgba(0,120,212,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--azure-dark);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.3px;
+  }
+  nav a:hover { background: rgba(255,255,255,0.12); color: white; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--azure-dark) 0%, #0050a0 50%, var(--azure) 100%);
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,185,0,0.2);
+    border: 1px solid rgba(255,185,0,0.4);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+    max-width: 600px;
+    font-weight: 300;
+    position: relative;
+  }
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+    position: relative;
+  }
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 72px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--azure);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--azure-dark);
+  }
+  .section-header .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--azure);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--azure-dark);
+    margin-bottom: 10px;
+  }
+  .card p { color: var(--text-muted); font-size: 14px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* EXAM TIPS */
+  .exam-tip {
+    background: linear-gradient(135deg, #fff8e1, #fffbf0);
+    border: 1px solid #ffe082;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .exam-tip .tip-icon { font-size: 20px; flex-shrink: 0; line-height: 1.4; }
+  .exam-tip .tip-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #b8860b;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .exam-tip p { font-size: 14px; color: #4a3a00; }
+  .exam-tip strong { color: #2a2000; }
+
+  /* USE CASE BOXES */
+  .usecase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .usecase-header {
+    background: linear-gradient(90deg, var(--azure-dark), #0060b0);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .usecase-header .uc-icon { font-size: 18px; }
+  .usecase-header h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .usecase-body { padding: 18px 22px; }
+  .usecase-body p { font-size: 14px; color: var(--text-muted); }
+  .usecase-body .uc-pick {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .uc-pick strong { color: var(--azure); }
+
+  /* COMPARISON TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .comp-table th {
+    background: var(--azure-dark);
+    color: white;
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    letter-spacing: 0.5px;
+  }
+  .comp-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:nth-child(even) td { background: var(--surface2); }
+  .comp-table tr:hover td { background: var(--azure-light); }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+  }
+  .badge-paas { background: #e3f2fd; color: #1565c0; }
+  .badge-iaas { background: #fce4ec; color: #c62828; }
+  .badge-saas { background: #e8f5e9; color: #2e7d32; }
+  .badge-serverless { background: #f3e5f5; color: #6a1b9a; }
+
+  /* HIERARCHY VISUAL */
+  .hierarchy {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    max-width: 520px;
+  }
+  .hier-level {
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    position: relative;
+    border: 2px solid transparent;
+  }
+  .hier-level::after {
+    content: '↓';
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: var(--azure);
+    z-index: 1;
+  }
+  .hier-level:last-child::after { display: none; }
+  .h1 { background: var(--azure-dark); color: white; margin-bottom: 10px; }
+  .h2 { background: var(--azure); color: white; margin: 10px 0 10px 20px; }
+  .h3 { background: var(--azure-light); color: var(--azure-dark); margin: 10px 0 10px 40px; }
+  .h4 { background: var(--surface2); color: var(--text); border-color: var(--border); margin: 10px 0 0 60px; }
+
+  /* PILL TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: var(--azure-light);
+    color: var(--azure-dark);
+  }
+
+  /* REDUNDANCY TABLE */
+  .red-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .red-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    border-top: 3px solid var(--azure);
+  }
+  .red-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--azure-dark);
+    margin-bottom: 6px;
+  }
+  .red-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+  .red-card .durability {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--success);
+    margin-top: 8px;
+    padding: 3px 8px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* PILLAR CARDS */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .pillar-card {
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .pillar-card .p-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+  .pillar-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .pillar-card p { font-size: 12.5px; line-height: 1.5; }
+  .pc1 { background: #e3f2fd; color: #1565c0; }
+  .pc2 { background: #fce4ec; color: #880e4f; }
+  .pc3 { background: #e8f5e9; color: #1b5e20; }
+  .pc4 { background: #fff3e0; color: #bf360c; }
+  .pc5 { background: #f3e5f5; color: #4a148c; }
+
+  /* SECURITY LAYERS */
+  .depth-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 20px 0;
+  }
+  .depth-layer {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .depth-layer .dl-icon { font-size: 18px; flex-shrink: 0; }
+  .depth-layer h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+  .depth-layer p { font-size: 12.5px; opacity: 0.85; }
+  .dl1 { background: #b71c1c; color: white; }
+  .dl2 { background: #c62828; color: white; }
+  .dl3 { background: #d32f2f; color: white; }
+  .dl4 { background: #e53935; color: white; }
+  .dl5 { background: #ef5350; color: white; }
+  .dl6 { background: #ef9a9a; color: #4a0000; }
+  .dl7 { background: #ffcdd2; color: #4a0000; }
+
+  /* CAF PHASES */
+  .caf-phases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .caf-phase {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 14px;
+    text-align: center;
+    background: var(--surface);
+    transition: all 0.2s;
+  }
+  .caf-phase:hover { border-color: var(--azure); background: #f0f7ff; }
+  .caf-phase .cp-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--azure);
+    display: block;
+  }
+  .caf-phase h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--azure-dark);
+    margin: 4px 0;
+  }
+  .caf-phase p { font-size: 11.5px; color: var(--text-muted); }
+
+  /* INFO BOX */
+  .info-box {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-left: 4px solid var(--azure);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #0d3a68;
+  }
+  .info-box strong { color: var(--azure-dark); }
+
+  /* MIGRATION STRATEGIES */
+  .migration-rs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .migration-r {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-top: 3px solid var(--accent2);
+  }
+  .migration-r h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--azure-dark);
+    margin-bottom: 5px;
+  }
+  .migration-r p { font-size: 12.5px; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    background: var(--azure-dark);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 24px 36px; }
+    .hero h1 { font-size: 28px; }
+    main { padding: 32px 16px 60px; }
+    .card-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+  }
+
+
+/* ── ESTILOS PARTE 2 (merged, prefixed overrides) ── */
+
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #0f1923;
+    --azure: #0078d4;
+    --azure-mid: #1a6fad;
+    --azure-dark: #003a6c;
+    --azure-pale: #e8f4fd;
+    --gold: #d4a017;
+    --gold-light: #fdf3d9;
+    --green: #0e7a4e;
+    --green-light: #e6f5ee;
+    --red: #b91c1c;
+    --red-light: #fef2f2;
+    --surface: #fafcff;
+    --surface2: #f0f5fa;
+    --border: #d0dde8;
+    --text: #1a2733;
+    --muted: #5a6e80;
+    --shadow: 0 1px 12px rgba(0,60,120,0.08);
+    --shadow-lg: 0 4px 28px rgba(0,60,120,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    border-bottom: 2px solid var(--azure);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    height: 56px;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-inner::-webkit-scrollbar { display: none; }
+  .header-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 900;
+    color: white;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .header-brand span { color: var(--azure); }
+  .nav-links { display: flex; gap: 2px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.1); color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 60px 48px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: 'AZ-305';
+    position: absolute;
+    right: -20px;
+    top: -10px;
+    font-family: 'Fraunces', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(0,120,212,0.06);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--azure);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    max-width: 680px;
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: italic; color: var(--azure); }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    max-width: 560px;
+    font-weight: 300;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .hero-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid rgba(0,120,212,0.4);
+    border-radius: 2px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(0,120,212,0.08);
+  }
+
+  /* ── MAIN ── */
+  main { max-width: 1120px; margin: 0 auto; padding: 52px 32px 80px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 80px; scroll-margin-top: 70px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--azure);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .section-lead {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 680px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .card-accent { border-left: 3px solid var(--azure); }
+  .card-gold { border-left: 3px solid var(--gold); }
+  .card-green { border-left: 3px solid var(--green); }
+
+  /* ── EXAM TIP ── */
+  .tip {
+    background: var(--gold-light);
+    border: 1px solid #e8cc80;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .tip-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8a6400;
+    margin-bottom: 4px;
+  }
+  .tip p { font-size: 13.5px; color: #3a2800; }
+  .tip strong { color: #1a1000; }
+
+  /* ── USE CASE ── */
+  .uc { background: white; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .uc-head { background: linear-gradient(90deg, var(--azure-dark), var(--azure-mid)); padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+  .uc-head h4 { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; color: white; }
+  .uc-body { padding: 14px 18px; }
+  .uc-body p { font-size: 13.5px; color: var(--muted); }
+  .uc-pick { margin-top: 10px; padding: 10px 14px; background: var(--surface2); border-radius: 4px; font-size: 13px; }
+  .uc-pick strong { color: var(--azure); }
+
+  /* ── TABLE ── */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .tbl th { background: var(--ink); color: white; padding: 11px 14px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.5px; text-align: left; }
+  .tbl td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .tbl tr:last-child td { border-bottom: none; }
+  .tbl tr:nth-child(even) td { background: var(--surface2); }
+  .tbl tr:hover td { background: var(--azure-pale); }
+
+  /* ── BADGE ── */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 2px; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; }
+  .b-paas { background: #dbeafe; color: #1e40af; }
+  .b-iaas { background: #fee2e2; color: #991b1b; }
+  .b-saas { background: #dcfce7; color: #14532d; }
+  .b-srv  { background: #f3e8ff; color: #6b21a8; }
+
+  /* ── STEPS / PHASES ── */
+  .phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin: 18px 0; }
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+    background: white;
+    cursor: default;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .phase:hover { border-color: var(--azure); background: var(--azure-pale); }
+  .phase-n { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 900; color: var(--azure); display: block; line-height: 1; }
+  .phase h4 { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); margin: 6px 0 4px; letter-spacing: 0.5px; }
+  .phase p { font-size: 11.5px; color: var(--muted); }
+
+  /* ── PILLAR CARDS ── */
+  .pillar-wrap { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0; }
+  .pillar { border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .pillar span { font-size: 30px; display: block; margin-bottom: 8px; }
+  .pillar h4 { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .pillar p { font-size: 12px; line-height: 1.5; }
+  .p1 { background: #e0f2fe; color: #075985; }
+  .p2 { background: #fce7f3; color: #9d174d; }
+  .p3 { background: #d1fae5; color: #065f46; }
+  .p4 { background: #fef3c7; color: #92400e; }
+  .p5 { background: #ede9fe; color: #4c1d95; }
+
+  /* ── INFO BOX ── */
+  .info { background: var(--azure-pale); border: 1px solid #93c5fd; border-left: 4px solid var(--azure); border-radius: 6px; padding: 14px 18px; margin: 16px 0; font-size: 13.5px; color: #0c4a6e; }
+  .info strong { color: var(--azure-dark); }
+
+  .warn { background: var(--red-light); border: 1px solid #fca5a5; border-left: 4px solid var(--red); border-radius: 6px; padding: 14px 18px; margin: 16px 0; font-size: 13.5px; color: #7f1d1d; }
+
+  .ok { background: var(--green-light); border: 1px solid #6ee7b7; border-left: 4px solid var(--green); border-radius: 6px; padding: 14px 18px; margin: 16px 0; font-size: 13.5px; color: #064e3b; }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 11px; padding: 3px 9px; border-radius: 2px; background: var(--surface2); color: var(--azure-dark); border: 1px solid var(--border); }
+
+  /* ── WAF DETAIL ── */
+  .waf-block { background: white; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+  .waf-head { padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+  .waf-body { padding: 14px 18px 18px; border-top: 1px solid var(--border); }
+  .waf-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+  .waf-principles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .waf-principle { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 8px 12px; font-size: 12.5px; flex: 1; min-width: 180px; }
+  .waf-principle strong { display: block; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--azure); margin-bottom: 3px; }
+
+  /* ── LAYER STACK ── */
+  .layers { display: flex; flex-direction: column; gap: 3px; margin: 16px 0; max-width: 560px; }
+  .layer { padding: 11px 18px; border-radius: 4px; display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .layer .l-icon { font-size: 16px; flex-shrink: 0; }
+  .layer h4 { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; }
+  .layer p { font-size: 12px; opacity: 0.85; }
+  .l1 { background: #1e3a5f; color: white; }
+  .l2 { background: #1d4ed8; color: white; }
+  .l3 { background: #2563eb; color: white; }
+  .l4 { background: #3b82f6; color: white; }
+  .l5 { background: #93c5fd; color: #1e3a5f; }
+  .l6 { background: #bfdbfe; color: #1e3a5f; }
+  .l7 { background: #dbeafe; color: #1e3a5f; }
+
+  /* ── COMPARE BOX ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .compare-side { border: 1px solid var(--border); border-radius: 6px; padding: 16px; background: white; }
+  .compare-side h4 { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .compare-side ul { list-style: none; }
+  .compare-side ul li { font-size: 13px; color: var(--muted); padding: 3px 0; padding-left: 14px; position: relative; }
+  .compare-side ul li::before { content: '→'; position: absolute; left: 0; color: var(--azure); font-size: 11px; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px; }
+    .hero h1 { font-size: 32px; }
+    main { padding: 32px 16px 60px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .header-inner { padding: 0 16px; }
+  }
+
+
+/* ── OVERRIDES UNIFICAÇÃO ── */
+.unified-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: #003a6c;
+  border-bottom: 2px solid #0078d4;
+}
+.unified-nav-inner {
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  height: 52px;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.unified-nav-inner::-webkit-scrollbar { display: none; }
+.unified-nav-brand {
+  font-family: 'Syne', 'Fraunces', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: white;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-right: 10px;
+  letter-spacing: -0.3px;
+}
+.unified-nav-brand span { color: #0078d4; }
+.unified-nav-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 8px;
+  flex-shrink: 0;
+}
+.unified-nav-inner a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: all 0.15s;
+  letter-spacing: 0.2px;
+}
+.unified-nav-inner a:hover { background: rgba(255,255,255,0.12); color: white; }
+.unified-nav-inner a.group-label {
+  color: #ffb900;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 6px;
+  cursor: default;
+  pointer-events: none;
+}
+
+.unified-hero {
+  background: linear-gradient(135deg, #0f1923 0%, #003a6c 50%, #0078d4 100%);
+  padding: 64px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.unified-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.unified-hero::after {
+  content: 'AZ-305';
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  font-size: 140px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+.unified-hero-badge {
+  display: inline-block;
+  background: rgba(255,185,0,0.2);
+  border: 1px solid rgba(255,185,0,0.4);
+  color: #ffb900;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.unified-hero h1 {
+  font-family: 'Syne', 'Fraunces', sans-serif;
+  font-size: 46px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.1;
+  max-width: 680px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.unified-hero h1 em { font-style: italic; color: #60b8ff; font-weight: 300; }
+.unified-hero p {
+  color: rgba(255,255,255,0.7);
+  font-size: 15px;
+  max-width: 600px;
+  font-weight: 300;
+  position: relative;
+}
+.unified-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  position: relative;
+}
+.unified-hero-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 20px;
+  color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.07);
+}
+
+.part-divider {
+  background: linear-gradient(90deg, #003a6c, #0078d4);
+  padding: 20px 32px;
+  margin-bottom: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.part-divider span {
+  font-family: 'Syne', 'Fraunces', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: white;
+}
+.part-divider p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .unified-hero { padding: 40px 20px 36px; }
+  .unified-hero h1 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- UNIFIED NAV -->
+<nav class="unified-nav">
+  <div class="unified-nav-inner">
+    <div class="unified-nav-brand">AZ<span>·</span>305</div>
+    <span class="unified-nav-sep"></span>
+    <a class="group-label">Fundamentos</a>
+    <a href="#arquitetura">Arquitetura</a>
+    <a href="#compute">Compute</a>
+    <a href="#storage">Storage</a>
+    <a href="#identidade">Identidade</a>
+    <a href="#caf">CAF</a>
+    <a href="#waf-intro">Well-Arch.</a>
+    <span class="unified-nav-sep"></span>
+    <a class="group-label">Design</a>
+    <a href="#governance">Governance</a>
+    <a href="#authn">Auth & IAM</a>
+    <a href="#monitor">Monitor</a>
+    <a href="#waf">WAF Pilares</a>
+    <a href="#compute-design">Compute Design</a>
+    <a href="#apparch">App Arch.</a>
+    <a href="#network">Network</a>
+    <a href="#migration">Migrations</a>
+    <a href="#data">Dados</a>
+    <a href="#hadr">HA & DR</a>
+    <a href="#backup">Backup</a>
+  </div>
+</nav>
+
+<!-- UNIFIED HERO -->
+<div class="unified-hero">
+  <div class="unified-hero-badge">Guia Completo — AZ-305</div>
+  <h1>Azure: Fundamentos<br><em>&amp; Design de Soluções</em></h1>
+  <p>Resumo completo em português cobrindo todos os módulos do exame AZ-305 — de arquitetura e serviços fundamentais até design decisions, HA/DR e integração de dados.</p>
+  <div class="unified-hero-chips">
+    <span class="unified-hero-chip">☁️ Arquitetura & Regiões</span>
+    <span class="unified-hero-chip">⚙️ Compute & Storage</span>
+    <span class="unified-hero-chip">🔐 Identidade & Segurança</span>
+    <span class="unified-hero-chip">🗺️ CAF</span>
+    <span class="unified-hero-chip">🏛️ Well-Architected (5 pilares)</span>
+    <span class="unified-hero-chip">📋 Governance & Policies</span>
+    <span class="unified-hero-chip">🌐 Network Design</span>
+    <span class="unified-hero-chip">🚀 Migrations</span>
+    <span class="unified-hero-chip">💾 Dados Relacionais & NoSQL</span>
+    <span class="unified-hero-chip">🔁 HA, DR & Backup</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main style="max-width:1120px; margin:0 auto; padding:52px 32px 80px;">
+
+  <!-- PART 1 DIVIDER -->
+  <div class="part-divider">
+    <span>Parte 1</span>
+    <p>Fundamentos do Azure — Arquitetura, Compute, Storage, Identidade, CAF e Well-Architected</p>
+  </div>
+
+  <!-- PART 1 CONTENT — fix section IDs for nav -->
+  
+<!-- ================================================ -->
+<!-- SEÇÃO 1: ARQUITETURA -->
+<!-- ================================================ -->
+<section class="section" id="arquitetura">
+<div class="section-header">
+<div class="section-icon">🌍</div>
+<div>
+<span class="section-num">Módulo 01</span>
+<h2>Componentes Arquiteturais do Azure</h2>
+</div>
+</div>
+<p style="margin-bottom:24px; color: var(--text-muted);">O Azure organiza sua infraestrutura em duas camadas: a <strong>infraestrutura física</strong> (datacenters, regiões, zonas de disponibilidade) e a <strong>infraestrutura de gerenciamento</strong> (recursos, resource groups, subscriptions, management groups).</p>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Infraestrutura Física</h3>
+<div class="card-grid">
+<div class="card">
+<h3>🏢 Datacenters</h3>
+<p>Instalações físicas com servidores, energia, refrigeração e rede dedicados. Você nunca acessa um datacenter diretamente — o acesso é feito via regiões.</p>
+</div>
+<div class="card">
+<h3>📍 Regions</h3>
+<p>Área geográfica com um ou mais datacenters próximos conectados por rede de baixa latência. Ao criar um recurso, você escolhe a region onde ele ficará.</p>
+</div>
+<div class="card">
+<h3>⚡ Availability Zones</h3>
+<p>Datacenters fisicamente separados <em>dentro</em> de uma região, cada um com energia, resfriamento e rede independentes. Mínimo de 3 zonas por região habilitada.</p>
+</div>
+<div class="card">
+<h3>🔗 Region Pairs</h3>
+<p>Cada região é pareada com outra a pelo menos 300 milhas de distância. Em caso de desastre regional, o failover ocorre para a região par. Updates da Microsoft são aplicados a uma região do par por vez.</p>
+</div>
+<div class="card">
+<h3>🏛️ Sovereign Regions</h3>
+<p>Instâncias isoladas do Azure para fins de compliance e requisitos legais específicos (ex.: US Gov, China operada pela 21Vianet).</p>
+</div>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>Saiba diferenciar: <strong>Availability Zones</strong> protegem contra falha de datacenter dentro de uma região. <strong>Region Pairs</strong> protegem contra desastres regionais. Nem todas as regiões suportam Availability Zones. O Brazil South é único — está pareado em <em>apenas uma direção</em> com South Central US.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Infraestrutura de Gerenciamento — Hierarquia</h3>
+<p style="margin-bottom:16px; color:var(--text-muted);">Entender essa hierarquia é fundamental para o exame. Políticas e permissões herdam de cima para baixo.</p>
+<div class="hierarchy">
+<div class="hier-level h1">🏢 Tenant Root Group (raiz)</div>
+<div class="hier-level h2">📁 Management Groups</div>
+<div class="hier-level h3">💳 Subscriptions</div>
+<div class="hier-level h4">📦 Resource Groups → Recursos individuais</div>
+</div>
+<div class="exam-tip" style="margin-top:20px;">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p><strong>Resource Group:</strong> todo recurso pertence a exatamente um resource group. Excluir o group exclui tudo dentro dele. <strong>Subscription:</strong> funciona como unidade de billing e de controle de acesso. <strong>Management Groups:</strong> suportam até 10.000 groups por diretório e até 6 níveis de profundidade (sem contar raiz e subscription).</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Casos de Uso</h3>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🏗️</span><h4>Como organizar múltiplos projetos?</h4></div>
+<div class="usecase-body">
+<p>Uma empresa tem 3 projetos: produção, desenvolvimento e teste. Cada time precisa de isolamento de custos e controle de acesso.</p>
+<div class="uc-pick">✅ <strong>Solução:</strong> Crie uma <strong>Subscription</strong> por ambiente (prod/dev/test). Agrupe as subscriptions em <strong>Management Groups</strong> separados (ex.: "Produção" e "Não-Produção") e aplique políticas como "proibir criação de recursos fora de regiões aprovadas" apenas no grupo de produção.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🌪️</span><h4>Aplicação crítica que não pode ficar offline</h4></div>
+<div class="usecase-body">
+<p>Um sistema bancário precisa de 99,99% de disponibilidade e não pode perder dados nem em caso de falha de datacenter.</p>
+<div class="uc-pick">✅ <strong>Solução:</strong> Implante recursos em <strong>Availability Zones</strong> diferentes dentro da mesma região para proteger contra falha de datacenter, e habilite replicação para a <strong>Region Pair</strong> para proteção contra desastre regional completo.</div>
+</div>
+</div>
+</section>
+<!-- ================================================ -->
+<!-- SEÇÃO 2: COMPUTE -->
+<!-- ================================================ -->
+<section class="section" id="compute">
+<div class="section-header">
+<div class="section-icon">⚙️</div>
+<div>
+<span class="section-num">Módulo 02</span>
+<h2>Azure Compute Services</h2>
+</div>
+</div>
+<p style="margin-bottom:24px; color:var(--text-muted);">O Azure oferece várias opções de compute — a escolha certa depende do nível de controle, da escala necessária e do modelo de responsabilidade desejado.</p>
+<table class="comp-table">
+<tr>
+<th>Serviço</th>
+<th>Modelo</th>
+<th>Controle</th>
+<th>Quando usar</th>
+</tr>
+<tr>
+<td><strong>Virtual Machines (VMs)</strong></td>
+<td><span class="badge badge-iaas">IaaS</span></td>
+<td>Total (OS + software)</td>
+<td>Lift &amp; shift, SO customizado, apps legadas</td>
+</tr>
+<tr>
+<td><strong>Azure App Service</strong></td>
+<td><span class="badge badge-paas">PaaS</span></td>
+<td>Apenas o código</td>
+<td>Web apps, APIs REST, mobile backends</td>
+</tr>
+<tr>
+<td><strong>Azure Container Instances</strong></td>
+<td><span class="badge badge-paas">PaaS</span></td>
+<td>Container</td>
+<td>Container rápido e simples, sem orquestração</td>
+</tr>
+<tr>
+<td><strong>Azure Container Apps</strong></td>
+<td><span class="badge badge-paas">PaaS</span></td>
+<td>Container + escala</td>
+<td>Microserviços com load balancing e autoscale</td>
+</tr>
+<tr>
+<td><strong>Azure Kubernetes Service (AKS)</strong></td>
+<td><span class="badge badge-paas">PaaS</span></td>
+<td>Orquestração completa</td>
+<td>Frota de containers, workloads complexos</td>
+</tr>
+<tr>
+<td><strong>Azure Functions</strong></td>
+<td><span class="badge badge-serverless">Serverless</span></td>
+<td>Apenas o código</td>
+<td>Eventos, triggers, lógica rápida e stateless</td>
+</tr>
+<tr>
+<td><strong>Azure Virtual Desktop</strong></td>
+<td><span class="badge badge-paas">PaaS</span></td>
+<td>Desktop gerenciado</td>
+<td>Desktops remotos para times distribuídos</td>
+</tr>
+</table>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Pontos Importantes para o Exame</div>
+<p><strong>VM Scale Sets:</strong> grupos de VMs idênticas com load balancing e autoscale automático. <strong>Availability Sets:</strong> agrupa VMs por Update Domain e Fault Domain para resiliência dentro de uma região — não tem custo extra além das VMs. <strong>Azure Functions</strong> cobram apenas pelo tempo de CPU usado; por padrão são stateless, mas Durable Functions permitem manter estado.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Casos de Uso — Compute</h3>
+<div class="card-grid">
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🚀</span><h4>Migrar servidor on-premises urgente</h4></div>
+<div class="usecase-body">
+<p>Empresa precisa migrar um servidor Windows legado rapidamente, sem alterar o código.</p>
+<div class="uc-pick">✅ <strong>Virtual Machine</strong> — Lift &amp; shift sem redesenho da aplicação.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🌐</span><h4>Novo site em Node.js</h4></div>
+<div class="usecase-body">
+<p>Startup quer lançar um site de e-commerce sem gerenciar infra.</p>
+<div class="uc-pick">✅ <strong>Azure App Service</strong> — Deploy simples, auto-scale, HTTPS nativo, sem SO para gerenciar.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">📸</span><h4>Processar fotos ao fazer upload</h4></div>
+<div class="usecase-body">
+<p>Ao receber uma foto no storage, precisa redimensionar automaticamente.</p>
+<div class="uc-pick">✅ <strong>Azure Functions</strong> — Event-driven, roda só quando precisa, cobra só pelo uso.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🐳</span><h4>Plataforma de microserviços escalável</h4></div>
+<div class="usecase-body">
+<p>Aplicação com dezenas de microserviços em containers que precisam escalar independentemente.</p>
+<div class="uc-pick">✅ <strong>AKS</strong> — Orquestração completa de containers em escala.</div>
+</div>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">AI, Machine Learning e IoT no Azure</h3>
+<div class="card-grid">
+<div class="card">
+<h3>🤖 Azure AI Services</h3>
+<p>Capacidades de IA pré-construídas (linguagem, visão, fala, documentos) acessadas via API — sem treinar modelos.</p>
+<div class="tags"><span class="tag">API</span><span class="tag">Pronto para usar</span></div>
+</div>
+<div class="card">
+<h3>🧠 Azure OpenAI Service</h3>
+<p>IA generativa (chat, geração de conteúdo) com controles de segurança e governança corporativa.</p>
+<div class="tags"><span class="tag">Generative AI</span><span class="tag">Segurança</span></div>
+</div>
+<div class="card">
+<h3>🔬 Azure Machine Learning</h3>
+<p>Plataforma para criar, treinar e gerenciar modelos de ML personalizados. Use quando precisar de desenvolvimento e experimentação.</p>
+<div class="tags"><span class="tag">Treinamento</span><span class="tag">MLOps</span></div>
+</div>
+<div class="card">
+<h3>📡 Azure IoT Hub</h3>
+<p>Comunicação bidirecional segura entre dispositivos IoT e serviços na nuvem.</p>
+<div class="tags"><span class="tag">Dispositivos</span><span class="tag">Telemetria</span></div>
+</div>
+</div>
+</section>
+<!-- ================================================ -->
+<!-- SEÇÃO 3: STORAGE -->
+<!-- ================================================ -->
+<section class="section" id="storage">
+<div class="section-header">
+<div class="section-icon">💾</div>
+<div>
+<span class="section-num">Módulo 03</span>
+<h2>Azure Storage Services</h2>
+</div>
+</div>
+<p style="margin-bottom:24px; color:var(--text-muted);">Uma Storage Account é o contêiner de todos os serviços de armazenamento. O nome da conta deve ter entre 3 e 24 caracteres (letras minúsculas e números), ser único globalmente no Azure.</p>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:0 0 14px;">Tipos de Storage</h3>
+<table class="comp-table">
+<tr>
+<th>Serviço</th>
+<th>Tipo de dado</th>
+<th>Casos de uso</th>
+</tr>
+<tr>
+<td><strong>Azure Blob Storage</strong></td>
+<td>Objetos (texto, binário)</td>
+<td>Imagens, vídeos, backups, datasets de analytics, logs</td>
+</tr>
+<tr>
+<td><strong>Azure Files</strong></td>
+<td>File shares (SMB/NFS)</td>
+<td>Compartilhamentos de arquivos acessíveis por Windows/Linux/macOS</td>
+</tr>
+<tr>
+<td><strong>Azure Queue Storage</strong></td>
+<td>Mensagens (até 64 KB)</td>
+<td>Comunicação assíncrona entre componentes de aplicação</td>
+</tr>
+<tr>
+<td><strong>Azure Disk Storage</strong></td>
+<td>Discos gerenciados (block)</td>
+<td>Discos de VMs (OS disk, data disk)</td>
+</tr>
+<tr>
+<td><strong>Azure Table Storage</strong></td>
+<td>NoSQL estruturado</td>
+<td>Dados não-relacionais estruturados em grande escala</td>
+</tr>
+</table>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Blob Access Tiers</h3>
+<table class="comp-table">
+<tr><th>Tier</th><th>Acesso</th><th>Custo de storage</th><th>Custo de acesso</th><th>Retenção mínima</th></tr>
+<tr><td><strong>Hot</strong></td><td>Frequente</td><td>Alto</td><td>Baixo</td><td>—</td></tr>
+<tr><td><strong>Cool</strong></td><td>Infrequente</td><td>Médio</td><td>Médio</td><td>30 dias</td></tr>
+<tr><td><strong>Cold</strong></td><td>Raro</td><td>Baixo</td><td>Alto</td><td>90 dias</td></tr>
+<tr><td><strong>Archive</strong></td><td>Muito raro</td><td>Mínimo</td><td>Muito alto + latência</td><td>180 dias</td></tr>
+</table>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>O tier <strong>Archive</strong> não pode ser definido no nível de conta — apenas no nível de blob. Para acessar dados em Archive, é preciso primeiro "reidratar" o blob para Hot ou Cool, o que leva horas. Hot, Cool e Cold podem ser definidos no nível da conta.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Opções de Redundância</h3>
+<div class="red-grid">
+<div class="red-card">
+<h4>LRS</h4>
+<p>Locally Redundant Storage. 3 cópias em um único datacenter. Mais barato.</p>
+<span class="durability">11 noves</span>
+</div>
+<div class="red-card">
+<h4>ZRS</h4>
+<p>Zone-Redundant Storage. 3 cópias em 3 zonas de disponibilidade diferentes na mesma região.</p>
+<span class="durability">12 noves</span>
+</div>
+<div class="red-card">
+<h4>GRS</h4>
+<p>Geo-Redundant Storage. LRS na região primária + LRS na região secundária (replicação assíncrona).</p>
+<span class="durability">16 noves</span>
+</div>
+<div class="red-card">
+<h4>GZRS</h4>
+<p>Geo-Zone-Redundant Storage. ZRS na região primária + LRS na região secundária. Máxima resiliência.</p>
+<span class="durability">16 noves</span>
+</div>
+<div class="red-card" style="border-top-color:var(--accent2);">
+<h4>RA-GRS / RA-GZRS</h4>
+<p>Read-Access: permite leitura da região secundária antes do failover. Importante: dados podem não estar 100% atualizados (RPO &lt; 15 min).</p>
+</div>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>A replicação para a região secundária é <strong>assíncrona</strong> — pode haver perda de dados se a primária falhar (RPO tipicamente &lt; 15 min). Por padrão, os dados na região secundária não são legíveis — para isso é necessário <strong>RA-GRS</strong> ou <strong>RA-GZRS</strong>. A Microsoft recomenda <strong>GZRS</strong> para workloads que precisam de máxima disponibilidade e resiliência.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Ferramentas de Migração e Movimentação</h3>
+<div class="card-grid">
+<div class="card">
+<h3>🚚 Azure Migrate</h3>
+<p>Hub centralizado para avaliar e migrar servidores, bancos de dados, apps web e dados de ambientes on-premises para o Azure. Portal unificado com suporte a ISVs.</p>
+</div>
+<div class="card">
+<h3>📦 Azure Data Box</h3>
+<p>Dispositivo físico (até 80 TB) enviado para sua empresa. Você carrega os dados, devolve o dispositivo e a Microsoft faz o upload. Ideal quando a banda de rede é insuficiente.</p>
+</div>
+<div class="card">
+<h3>⌨️ AzCopy</h3>
+<p>Utilitário de linha de comando para copiar blobs e arquivos. Sincronização unidirecional entre contas de storage ou entre nuvens. Não é bidirecional.</p>
+</div>
+<div class="card">
+<h3>🖥️ Azure Storage Explorer</h3>
+<p>Interface gráfica para gerenciar arquivos e blobs. Funciona no Windows, macOS e Linux. Usa AzCopy internamente.</p>
+</div>
+<div class="card">
+<h3>🔄 Azure File Sync</h3>
+<p>Sincroniza Windows Server local com Azure Files de forma bidirecional. Permite ter caches locais do conteúdo mais acessado com "cloud tiering".</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Casos de Uso — Storage</h3>
+<div class="card-grid">
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">📁</span><h4>Compartilhamento de arquivos para times remotos</h4></div>
+<div class="usecase-body">
+<p>Equipe distribuída precisa de acesso a pastas compartilhadas como se fosse um servidor de arquivos.</p>
+<div class="uc-pick">✅ <strong>Azure Files</strong> (SMB) — Funciona como um drive de rede, acessível de Windows/Linux/macOS.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">🎬</span><h4>Hospedagem de vídeos e imagens</h4></div>
+<div class="usecase-body">
+<p>Plataforma de streaming precisa armazenar e servir arquivos de mídia para milhares de usuários.</p>
+<div class="uc-pick">✅ <strong>Azure Blob Storage (Hot tier)</strong> — Object storage massivamente escalável para conteúdo acessado frequentemente.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">📜</span><h4>Arquivamento de documentos fiscais por 10 anos</h4></div>
+<div class="usecase-body">
+<p>Empresa precisa guardar notas fiscais por obrigação legal, mas raramente as acessa.</p>
+<div class="uc-pick">✅ <strong>Blob Storage (Archive tier)</strong> — Custo mínimo, aceita latência alta no acesso.</div>
+</div>
+</div>
+<div class="usecase">
+<div class="usecase-header"><span class="uc-icon">📡</span><h4>Desacoplar componentes de uma aplicação</h4></div>
+<div class="usecase-body">
+<p>Serviço A precisa enviar pedidos para o Serviço B processar de forma assíncrona.</p>
+<div class="uc-pick">✅ <strong>Azure Queue Storage</strong> — Fila de mensagens para comunicação assíncrona e resiliente.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================================================ -->
+<!-- SEÇÃO 4: IDENTIDADE -->
+<!-- ================================================ -->
+<section class="section" id="identidade">
+<div class="section-header">
+<div class="section-icon">🔐</div>
+<div>
+<span class="section-num">Módulo 04</span>
+<h2>Identidade, Acesso e Segurança</h2>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:0 0 14px;">Microsoft Entra ID (antigo Azure AD)</h3>
+<p style="margin-bottom:16px; color:var(--text-muted);">Serviço de identity e access management na nuvem. Gerencia autenticação de usuários, dispositivos e aplicações.</p>
+<div class="card-grid">
+<div class="card">
+<h3>🔑 Single Sign-On (SSO)</h3>
+<p>Um único login dá acesso a múltiplas aplicações. Reduz senhas e risco de comprometimento de credenciais.</p>
+<div class="info-box" style="margin-top:10px; font-size:13px;">⚠️ SSO é tão seguro quanto o autenticador inicial — se ele for comprometido, tudo cai.</div>
+</div>
+<div class="card">
+<h3>📱 Multifactor Authentication (MFA)</h3>
+<p>Exige um fator adicional: algo que você <em>sabe</em> (senha), <em>tem</em> (celular) ou <em>é</em> (biometria). Senha comprometida sozinha não basta para acesso.</p>
+</div>
+<div class="card">
+<h3>🪪 Passwordless</h3>
+<p>Elimina a senha completamente. Opções: <strong>Windows Hello for Business</strong>, <strong>Microsoft Authenticator app</strong> e <strong>FIDO2 security keys</strong>. Alta segurança + alta conveniência.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Microsoft Entra Domain Services</h3>
+<div class="card">
+<h3>🖥️ Serviços de Domínio Gerenciados</h3>
+<p>Fornece domain join, Group Policy, LDAP e autenticação Kerberos/NTLM sem precisar gerenciar Domain Controllers. Ideal para <strong>aplicações legadas que não suportam autenticação moderna</strong> — você migra para o Azure sem manter DCs. A sincronização é <strong>unidirecional</strong>: do Entra ID para o Domain Services.</p>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>Entra Domain Services ≠ Active Directory on-premises. A sincronização é <strong>somente de Entra ID → Domain Services</strong> (não o contrário). Use quando precisar de LDAP/Kerberos na nuvem sem gerenciar DCs.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Conditional Access</h3>
+<div class="card">
+<p>Ferramenta que permite ou bloqueia acesso com base em <strong>sinais contextuais</strong>: quem é o usuário, qual dispositivo está usando, de onde acessa, qual aplicação quer acessar.</p>
+<div class="tags" style="margin-top:12px;">
+<span class="tag">Exigir MFA por localização</span>
+<span class="tag">Bloquear dispositivos não gerenciados</span>
+<span class="tag">Restringir apps suspeitos</span>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Azure RBAC (Role-Based Access Control)</h3>
+<p style="margin-bottom:14px; color:var(--text-muted);">Controla quem pode fazer o quê em quais recursos. Aplica o princípio do <em>least privilege</em>.</p>
+<div class="info-box">
+<strong>Como funciona:</strong> você atribui um <em>role</em> (Owner, Contributor, Reader, etc.) a um <em>principal</em> (usuário, grupo, service principal) em um determinado <em>scope</em> (management group, subscription, resource group ou recurso). Permissões são <strong>herdadas de cima para baixo</strong> na hierarquia.
+    </div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>Azure RBAC usa <strong>allow model</strong> — se você tem duas atribuições de role, as permissões se somam. RBAC <strong>não</strong> controla acesso dentro da aplicação ou dados — apenas operações no nível do Azure Resource Manager.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Zero Trust &amp; Defense in Depth</h3>
+<div class="card-grid">
+<div class="card">
+<h3>🛡️ Zero Trust</h3>
+<p>Princípio: <em>"nunca confie, sempre verifique"</em>. Assume que qualquer acesso pode ser comprometido — não importa de onde vem.</p>
+<div class="tags" style="margin-top:10px;">
+<span class="tag">Verificar explicitamente</span>
+<span class="tag">Least privilege</span>
+<span class="tag">Assume breach</span>
+</div>
+</div>
+</div>
+<h4 style="font-family:'Syne',sans-serif; font-weight:700; color:var(--azure-dark); margin:20px 0 10px;">Camadas de Defense in Depth</h4>
+<div class="depth-layers">
+<div class="depth-layer dl1"><span class="dl-icon">🏢</span><div><h4>Physical Security</h4><p>Segurança física dos datacenters</p></div></div>
+<div class="depth-layer dl2"><span class="dl-icon">🪪</span><div><h4>Identity &amp; Access</h4><p>SSO, MFA, auditoria de acessos</p></div></div>
+<div class="depth-layer dl3"><span class="dl-icon">🔥</span><div><h4>Perimeter</h4><p>DDoS protection, firewalls de borda</p></div></div>
+<div class="depth-layer dl4"><span class="dl-icon">🌐</span><div><h4>Network</h4><p>Segmentação, deny by default, VPN</p></div></div>
+<div class="depth-layer dl5"><span class="dl-icon">💻</span><div><h4>Compute</h4><p>Endpoint protection, patches, acesso às VMs</p></div></div>
+<div class="depth-layer dl6"><span class="dl-icon">📱</span><div><h4>Application</h4><p>Código seguro, Azure Key Vault para secrets</p></div></div>
+<div class="depth-layer dl7"><span class="dl-icon">📊</span><div><h4>Data</h4><p>Criptografia at rest e in transit, controle de acesso</p></div></div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Azure Key Vault &amp; Microsoft Defender for Cloud</h3>
+<div class="card-grid">
+<div class="card">
+<h3>🗝️ Azure Key Vault</h3>
+<p>Armazena e controla acesso a secrets (senhas, connection strings), chaves de criptografia e certificados. Centraliza gerenciamento, permite rotação e auditoria. Aplicações buscam segredos em runtime via <strong>managed identities</strong> — sem credenciais hardcoded no código.</p>
+</div>
+<div class="card">
+<h3>🛡️ Microsoft Defender for Cloud</h3>
+<p>Gerenciamento de postura de segurança e proteção contra ameaças para ambientes Azure, on-premises e multicloud (AWS, GCP). Avalia vulnerabilidades, gera recomendações com base no <em>Microsoft cloud security benchmark</em> e detecta ameaças em tempo real. Calcula um <strong>secure score</strong> para priorizar melhorias.</p>
+</div>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Casos de uso para o Exame</div>
+<p><strong>B2B Collaboration:</strong> convidar usuários externos (parceiros, fornecedores) com suas próprias credenciais. <strong>B2B Direct Connect:</strong> colaboração bidirecional entre tenants (ex.: Teams shared channels). <strong>Entra External ID (B2C):</strong> autenticação de consumidores finais com identidades sociais (Google, Facebook). Saiba quando usar cada um!</p>
+</div>
+</div>
+</section>
+<!-- ================================================ -->
+<!-- SEÇÃO 5: CAF -->
+<!-- ================================================ -->
+<section class="section" id="caf">
+<div class="section-header">
+<div class="section-icon">🗺️</div>
+<div>
+<span class="section-num">Módulo 05</span>
+<h2>Cloud Adoption Framework (CAF)</h2>
+</div>
+</div>
+<p style="margin-bottom:24px; color:var(--text-muted);">O CAF é uma coleção de documentação, boas práticas e ferramentas para guiar organizações na jornada de adoção do Azure. Estrutura-se em 8 metodologias que representam fases de maturidade.</p>
+<div class="caf-phases">
+<div class="caf-phase"><span class="cp-num">1</span><h4>Strategy</h4><p>Alinhar adoção com metas do negócio</p></div>
+<div class="caf-phase"><span class="cp-num">2</span><h4>Plan</h4><p>Transformar estratégia em ações concretas</p></div>
+<div class="caf-phase"><span class="cp-num">3</span><h4>Ready</h4><p>Preparar o ambiente (Landing Zones)</p></div>
+<div class="caf-phase"><span class="cp-num">4</span><h4>Migrate</h4><p>Mover workloads on-premises para Azure</p></div>
+<div class="caf-phase"><span class="cp-num">5</span><h4>Modernize</h4><p>Melhorar workloads já na nuvem</p></div>
+<div class="caf-phase"><span class="cp-num">6</span><h4>Govern</h4><p>Controles e políticas de governança</p></div>
+<div class="caf-phase"><span class="cp-num">7</span><h4>Manage</h4><p>Operações e monitoramento contínuo</p></div>
+<div class="caf-phase"><span class="cp-num">8</span><h4>Secure</h4><p>Segurança em todas as fases (Zero Trust)</p></div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Os 8 R's da Migração</h3>
+<p style="margin-bottom:14px; color:var(--text-muted);">Ao migrar workloads, você escolhe uma estratégia para cada aplicação:</p>
+<div class="migration-rs">
+<div class="migration-r"><h4>🗑️ Retire</h4><p>Desativar workloads redundantes ou sem valor.</p></div>
+<div class="migration-r"><h4>🔄 Rehost</h4><p>"Lift &amp; shift" — mova sem modificar. Mínima disrupção.</p></div>
+<div class="migration-r"><h4>🔧 Replatform</h4><p>Pequenas otimizações para usar PaaS. Ex.: banco de dados → Azure SQL managed.</p></div>
+<div class="migration-r"><h4>✏️ Refactor</h4><p>Modificar código para melhorar estrutura mantendo funcionalidade.</p></div>
+<div class="migration-r"><h4>🏗️ Rearchitect</h4><p>Redesenhar a arquitetura para cloud-native (microserviços, serverless).</p></div>
+<div class="migration-r"><h4>🔁 Replace</h4><p>Substituir por SaaS equivalente. Ex.: ERP on-premises → Dynamics 365.</p></div>
+<div class="migration-r"><h4>🆕 Rebuild</h4><p>Reescrever do zero, aproveitando ao máximo a nuvem.</p></div>
+<div class="migration-r"><h4>⏸️ Retain</h4><p>Manter on-premises por agora (ex.: compliance, latência crítica).</p></div>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Conceitos Chave para o Exame</div>
+<p><strong>Landing Zones:</strong> ambiente pré-configurado com segurança, governança e gerenciamento — a "fundação" para workloads no Azure. <strong>Govern:</strong> avaliar riscos → documentar políticas → enforçar → monitorar. <strong>Secure:</strong> aplica-se a <em>todas</em> as fases do CAF, sempre seguindo os princípios de Zero Trust. O CAF não é um processo linear — você pode trabalhar em várias fases simultaneamente.</p>
+</div>
+</div>
+</section>
+<!-- ================================================ -->
+<!-- SEÇÃO 6: WELL-ARCHITECTED FRAMEWORK -->
+<!-- ================================================ -->
+<section class="section" id="waf-intro">
+<div class="section-header">
+<div class="section-icon">🏛️</div>
+<div>
+<span class="section-num">Módulo 06</span>
+<h2>Azure Well-Architected Framework (WAF)</h2>
+</div>
+</div>
+<p style="margin-bottom:24px; color:var(--text-muted);">Um conjunto de princípios para projetar soluções de alta qualidade no Azure. Organizado em 5 pilares — cada um com trade-offs entre si. Não existe arquitetura que maximize todos ao mesmo tempo.</p>
+<div class="pillar-grid">
+<div class="pillar-card pc1">
+<span class="p-emoji">🔁</span>
+<h4>Reliability</h4>
+<p>Detectar, gerenciar e se recuperar rapidamente de falhas. Sistemas resilientes e auto-reparáveis.</p>
+</div>
+<div class="pillar-card pc2">
+<span class="p-emoji">🛡️</span>
+<h4>Security</h4>
+<p>Resiliência contra ataques. CIA Triad (Confidentiality, Integrity, Availability) + Zero Trust.</p>
+</div>
+<div class="pillar-card pc3">
+<span class="p-emoji">💰</span>
+<h4>Cost Optimization</h4>
+<p>Maximizar valor do investimento. ROI, padrões de gasto e uso eficiente de recursos.</p>
+</div>
+<div class="pillar-card pc4">
+<span class="p-emoji">⚙️</span>
+<h4>Operational Excellence</h4>
+<p>DevOps, observabilidade, release management. Reduzir variância de processos e erros humanos.</p>
+</div>
+<div class="pillar-card pc5">
+<span class="p-emoji">⚡</span>
+<h4>Performance Efficiency</h4>
+<p>Suportar mudanças de demanda sem afetar o usuário. Escalar para cima e liberar quando desnecessário.</p>
+</div>
+</div>
+<div class="exam-tip">
+<span class="tip-icon">⚠️</span>
+<div>
+<div class="tip-label">Ponto Importante para o Exame</div>
+<p>Memorize os 5 pilares e o que cada um foca: <strong>Reliability</strong> = recuperar de falhas. <strong>Security</strong> = CIA Triad + Zero Trust. <strong>Cost Optimization</strong> = ROI e controle financeiro. <strong>Operational Excellence</strong> = DevOps e workflows padronizados. <strong>Performance Efficiency</strong> = escalar com a demanda. O exame costuma testar sua capacidade de identificar <em>qual pilar</em> está sendo abordado em um cenário.</p>
+</div>
+</div>
+<h3 style="font-family:'Syne',sans-serif; font-size:18px; color:var(--azure-dark); margin:28px 0 14px;">Trade-offs entre Pilares</h3>
+<div class="info-box">
+<strong>Exemplo prático:</strong> uma arquitetura com redundância máxima (Reliability) e replicação global (Reliability + Performance) terá custo significativamente mais alto (impacto em Cost Optimization). Uma aplicação com muitos controles de segurança (Security) pode ter mais latência (impacto em Performance Efficiency). Toda decisão de arquitetura envolve equilibrar esses trade-offs com base nas <strong>prioridades do negócio</strong>.
+    </div>
+</section>
+
+
+  <!-- PART 2 DIVIDER -->
+  <div class="part-divider" style="margin-top:60px;">
+    <span>Parte 2</span>
+    <p>Design de Soluções — Governance, IAM, Monitoramento, Well-Architected aprofundado, Compute, Redes, Migrações, Dados e HADR</p>
+  </div>
+
+  <!-- PART 2 CONTENT — fix duplicate compute id -->
+  
+<!-- ══════════════════════════════════════════ -->
+<!-- GOVERNANCE -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="governance">
+<div class="section-label">Módulo — Design Governance</div>
+<h2 class="section-title">Governança no Azure</h2>
+<p class="section-lead">Governança é o processo de estabelecer e aplicar regras e políticas sobre recursos. Uma estratégia de governança sólida garante controle, conformidade e rastreabilidade em toda a organização.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Hierarquia de Governança</h3>
+<div class="layers" style="max-width:100%">
+<div class="layer l1"><span class="l-icon">🏛️</span><div><h4>Tenant Root Group</h4><p>Raiz de todos os management groups. Políticas aqui se aplicam a tudo.</p></div></div>
+<div class="layer l2"><span class="l-icon">📁</span><div><h4>Management Groups</h4><p>Agrupa subscriptions. Suporta até 6 níveis de profundidade, máx 10.000 groups.</p></div></div>
+<div class="layer l3"><span class="l-icon">💳</span><div><h4>Subscriptions</h4><p>Unidade de billing e de scale. Limites por subscription para workloads específicos.</p></div></div>
+<div class="layer l4"><span class="l-icon">📦</span><div><h4>Resource Groups</h4><p>Container lógico. Não pode ser aninhado. Excluir o group exclui tudo dentro.</p></div></div>
+<div class="layer l5"><span class="l-icon">⚙️</span><div><h4>Resources</h4><p>Instâncias de serviços individuais (VMs, Storage, SQL…).</p></div></div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Herança de cima para baixo:</strong> políticas e permissões aplicadas em um nível superior são herdadas por todos os níveis abaixo. <strong>Resource Groups não podem ser renomeados e não suportam aninhamento.</strong> Um recurso só pode existir em exatamente um Resource Group por vez.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Azure Policy vs Azure RBAC</h3>
+<table class="tbl">
+<tr><th>Aspecto</th><th>Azure Policy</th><th>Azure RBAC</th></tr>
+<tr><td>Foco</td><td>Estado e propriedades dos recursos</td><td>Quem pode acessar e fazer o quê</td></tr>
+<tr><td>Padrão</td><td>Allow por padrão (avalia conformidade)</td><td>Deny por padrão (negar tudo salvo atribuição)</td></tr>
+<tr><td>Exemplo de uso</td><td>Forçar tag obrigatória; bloquear criação em certas regiões</td><td>Dar permissão de Contributor a um dev em um Resource Group</td></tr>
+<tr><td>Avaliação</td><td>Ciclo a cada 24h + eventos de criação/update</td><td>Em tempo real na requisição</td></tr>
+<tr><td>Escopo</td><td>Management Group → Resource</td><td>Management Group → Resource</td></tr>
+</table>
+<div class="info"><strong>Use ambos juntos:</strong> RBAC controla quem pode agir; Policy garante que o resultado da ação esteja conforme as regras — mesmo que o usuário tenha permissão de RBAC, a Policy ainda pode bloquear.</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Resource Tags</h3>
+<div class="grid-3">
+<div class="card card-accent"><div class="card-title">🏷️ Functional</div><p>Identifica o propósito do recurso. Ex: <code>env=production</code>, <code>tier=web</code></p></div>
+<div class="card card-accent"><div class="card-title">📊 Accounting</div><p>Associa recursos a centros de custo. Ex: <code>department=finance</code>, <code>costcenter=123</code></p></div>
+<div class="card card-accent"><div class="card-title">👤 Partnership</div><p>Indica responsáveis. Ex: <code>owner=joao</code>, <code>stakeholders=time-a</code></p></div>
+<div class="card card-accent"><div class="card-title">🔒 Classification</div><p>Classifica sensibilidade. Ex: <code>confidentiality=private</code>, <code>SLA=24hours</code></p></div>
+<div class="card card-accent"><div class="card-title">🎯 Purpose</div><p>Alinha com funções de negócio. Ex: <code>businessprocess=support</code></p></div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Tags aplicadas a um Resource Group NÃO são herdadas pelos recursos dentro dele.</strong> Use Azure Policy para forçar aplicação automática de tags em novos recursos e para reaplicar tags removidas. Tags são name-value pairs com até 50 por recurso.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Azure Landing Zones</h3>
+<div class="card"><div class="card-title">🛬 O que é uma Landing Zone?</div><p>Ambiente pré-configurado com segurança, governança, identidade, conectividade e gerenciamento como fundação para hospedar workloads. É como ter "utilidades da cidade" (água, energia, rede) prontas antes de construir a casa. Implementadas via código (Bicep ou Terraform usando Azure Verified Modules). Consistem em uma <strong>Platform Landing Zone</strong> (serviços compartilhados: identidade, conectividade, gerenciamento) e <strong>Application Landing Zones</strong> (workloads individuais).</p></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Casos de Uso</h3>
+<div class="grid-2">
+<div class="uc">
+<div class="uc-head"><h4>🌍 Empresa global com múltiplos times</h4></div>
+<div class="uc-body"><p>Precisa garantir que nenhum recurso seja criado fora de regiões aprovadas e que todos tenham tags obrigatórias.</p>
+<div class="uc-pick">✅ <strong>Azure Policy</strong> no Management Group com initiative de compliance + políticas de tags obrigatórias.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>💳 Isolar ambientes por custo</h4></div>
+<div class="uc-body"><p>Finance e Marketing precisam de faturamento separado e não podem acessar dados um do outro.</p>
+<div class="uc-pick">✅ <strong>Subscriptions separadas</strong> por departamento, agrupadas em Management Groups distintos com políticas específicas.</div></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- AUTH & IDENTITY -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="authn">
+<div class="section-label">Módulo — Design Authentication &amp; Authorization</div>
+<h2 class="section-title">Identidade, Autenticação e Autorização</h2>
+<p class="section-lead">O design de IAM (Identity and Access Management) inclui escolher o provedor de identidade certo, configurar acesso condicional e proteger segredos de aplicações.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Quando usar cada solução de identidade</h3>
+<table class="tbl">
+<tr><th>Solução</th><th>Para quem</th><th>Caso de uso típico</th></tr>
+<tr><td><strong>Microsoft Entra ID</strong></td><td>Funcionários internos</td><td>Login único da empresa, acesso a apps corporativos, MFA</td></tr>
+<tr><td><strong>Entra B2B (External ID)</strong></td><td>Parceiros, fornecedores, convidados</td><td>Colaboração com empresas externas usando as próprias credenciais deles</td></tr>
+<tr><td><strong>Entra External ID (B2C)</strong></td><td>Clientes finais (consumidores)</td><td>Login com Google/Facebook/Microsoft em app voltado ao público</td></tr>
+<tr><td><strong>Entra Domain Services</strong></td><td>Apps legadas que precisam de LDAP/Kerberos</td><td>Migrar app que usa AD sem manter Domain Controllers</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Azure AD B2C foi descontinuado para novos clientes em maio de 2025.</strong> Use <strong>Microsoft Entra External ID</strong> para novos projetos B2C. O B2C ainda é suportado até maio de 2030 para clientes existentes. <strong>Entra Domain Services sincroniza apenas de Entra ID → Domain Services</strong> (sentido único).</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Managed Identities</h3>
+<div class="compare">
+<div class="compare-side">
+<h4>🔵 System-Assigned</h4>
+<ul>
+<li>Criada automaticamente com o recurso</li>
+<li>Vinculada ao ciclo de vida do recurso</li>
+<li>Deletada quando o recurso é deletado</li>
+<li>Ideal: workload em um único recurso Azure</li>
+<li>Exemplo: VM que precisa acessar Key Vault</li>
+</ul>
+</div>
+<div class="compare-side">
+<h4>🟢 User-Assigned</h4>
+<ul>
+<li>Criada como recurso independente</li>
+<li>Pode ser compartilhada entre múltiplos recursos</li>
+<li>Gerenciada separadamente dos recursos</li>
+<li>Ideal: múltiplos recursos que compartilham permissões</li>
+<li>Exemplo: 10 VMs que todas acessam o mesmo Storage</li>
+</ul>
+</div>
+</div>
+<div class="info"><strong>Por que usar Managed Identities?</strong> Elimina credenciais hardcoded no código. A aplicação obtém tokens do Entra ID em runtime sem senhas ou connection strings armazenadas. Combine com <strong>Azure Key Vault</strong> para acessar secrets sem nunca expor credenciais.</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Conditional Access</h3>
+<div class="grid-3">
+<div class="card"><div class="card-title">📍 Por Localização</div><p>Exigir MFA para acessos fora de localizações nomeadas (ex: bloquear países não operacionais).</p></div>
+<div class="card"><div class="card-title">💻 Por Dispositivo</div><p>Permitir acesso apenas de dispositivos gerenciados que atendam padrões de segurança da empresa.</p></div>
+<div class="card"><div class="card-title">⚠️ Por Risco</div><p>Forçar troca de senha automaticamente se o risco do usuário for "Alto"; exigir MFA para risco "Médio ou acima".</p></div>
+<div class="card"><div class="card-title">📱 Por App</div><p>Restringir acesso a apps corporativos apenas via client apps aprovados (ex: Outlook aprovado, não o browser).</p></div>
+<div class="card"><div class="card-title">🚫 Bloquear Legacy Auth</div><p>Protocolos legados (IMAP, SMTP básico) são alvo de password spray. Bloquear via Conditional Access.</p></div>
+<div class="card"><div class="card-title">🔬 Report-Only Mode</div><p>Testar impacto de uma policy antes de ativar. Mostra quantos usuários seriam afetados sem bloquear ninguém.</p></div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p>Conditional Access requer <strong>Microsoft Entra ID P1 ou P2</strong> (ou Microsoft 365 Business Premium). <strong>Identity Protection</strong> (detecção de risco) requer <strong>P2</strong>. Configure risk policy para <strong>User risk = High</strong> e <strong>Sign-in risk = Medium and above</strong> conforme recomendação da Microsoft.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Azure Key Vault — Design</h3>
+<div class="grid-2">
+<div class="card card-green"><div class="card-title">🗝️ Secrets Management</div><p>Armazenar senhas, connection strings, API keys. Rotação automática suportada. Auditoria completa de cada acesso via logs.</p></div>
+<div class="card card-green"><div class="card-title">🔐 Key Management</div><p>Criar e controlar chaves de criptografia. Standard tier = chaves por software. Premium tier = HSM (Hardware Security Module) para chaves protegidas por hardware.</p></div>
+<div class="card card-green"><div class="card-title">📜 Certificate Management</div><p>Enroll, manage e deploy de certificados TLS/SSL públicos e privados para recursos Azure e conectados.</p></div>
+<div class="card card-green"><div class="card-title">🛡️ Soft Delete + Purge Protection</div><p><strong>Soft delete</strong> = "lixeira" para secrets/keys. <strong>Purge protection</strong> = impede deletar permanentemente durante o período de retenção. Ative ambos para proteção contra insider threats.</p></div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p>Use <strong>vaults separados por aplicação</strong> para limitar o "blast radius" em caso de comprometimento. Ative <strong>firewall + private endpoints</strong> no Key Vault para remover exposição pública. Configure <strong>access policies com least privilege</strong> — uma app só deve poder GET secrets, não LIST ou DELETE.</p></div></div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- MONITORING -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="monitor">
+<div class="section-label">Módulo — Log &amp; Monitor</div>
+<h2 class="section-title">Monitoramento e Logging de Recursos Azure</h2>
+<p class="section-lead">Azure Monitor é o hub central de monitoramento. Entender sua arquitetura de dados e ferramentas associadas é essencial para o exame.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Arquitetura do Azure Monitor</h3>
+<table class="tbl">
+<tr><th>Componente</th><th>O que faz</th><th>Quando usar</th></tr>
+<tr><td><strong>Azure Monitor Metrics</strong></td><td>Dados numéricos em série temporal (CPU %, latência ms, etc.)</td><td>Alertas em tempo quase real; dashboards de performance</td></tr>
+<tr><td><strong>Azure Monitor Logs (Log Analytics)</strong></td><td>Armazena logs estruturados em tabelas; queries com KQL</td><td>Análise complexa, correlação entre recursos, troubleshooting</td></tr>
+<tr><td><strong>Application Insights</strong></td><td>APM completo: traces, dependências, falhas, performance de apps</td><td>Monitorar web apps e APIs em produção; rastrear requests end-to-end</td></tr>
+<tr><td><strong>Azure Workbooks</strong></td><td>Canvas visual interativo combinando múltiplas fontes de dados</td><td>Relatórios ricos; dashboards para stakeholders com drill-down</td></tr>
+<tr><td><strong>Azure Data Explorer</strong></td><td>Plataforma big data para análise de alto volume em near-real-time</td><td>Logs de IoT, telemetria massiva, cenários não cobertos pelo Monitor nativo</td></tr>
+</table>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Log Analytics Workspace — Modelos de Deployment</h3>
+<div class="grid-3">
+<div class="card card-accent">
+<div class="card-title">🏢 Centralizado (Hub &amp; Spoke)</div>
+<p>Todos os logs vão para um único workspace gerenciado pela TI central. Fácil correlação e busca. Recomendado pela Microsoft para a maioria dos cenários.</p>
+<div class="tags"><span class="tag">Simples de gerenciar</span><span class="tag">Cross-resource queries</span></div>
+</div>
+<div class="card card-accent">
+<div class="card-title">🔀 Descentralizado</div>
+<p>Cada time tem seu próprio workspace. Dados segregados por ownership. Dificulta correlação entre times e visão global.</p>
+<div class="tags"><span class="tag">Isolamento de dados</span><span class="tag">Complexo de manter</span></div>
+</div>
+<div class="card card-accent">
+<div class="card-title">⚡ Híbrido</div>
+<p>Combinação dos dois. Tende a ser complexo, caro e com gaps de cobertura. Evitar se possível.</p>
+<div class="tags"><span class="tag">Alta complexidade</span><span class="tag">Compliance difícil</span></div>
+</div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p>Dados em Log Analytics são organizados em <strong>tabelas por tipo de recurso</strong>. Queries usam <strong>KQL (Kusto Query Language)</strong>. Retenção configurável entre 30 e 730 dias; dados mais antigos podem ser arquivados. <strong>Data Collection Rules (DCRs)</strong> são a forma moderna de coletar dados — substituem as configurações antigas de diagnóstico. Use <strong>Azure Policy</strong> para enforçar atribuição de DCRs em escala.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Casos de Uso — Monitoramento</h3>
+<div class="grid-2">
+<div class="uc">
+<div class="uc-head"><h4>🐛 Aplicação com erros intermitentes</h4></div>
+<div class="uc-body"><p>Usuários reportam erros aleatórios mas os logs dos serviços individuais não mostram nada.</p>
+<div class="uc-pick">✅ <strong>Application Insights com distributed tracing</strong> — correlaciona requests através de múltiplos microserviços mostrando onde exatamente ocorre a falha.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>📊 Dashboard executivo de saúde da plataforma</h4></div>
+<div class="uc-body"><p>Liderança precisa de visão consolidada de disponibilidade, custos e incidentes de múltiplos recursos.</p>
+<div class="uc-pick">✅ <strong>Azure Workbooks</strong> — combina Metrics, Logs e dados de múltiplas sources em um relatório visual interativo.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>🔒 Monitoramento de segurança multi-cloud</h4></div>
+<div class="uc-body"><p>Empresa tem recursos no Azure, AWS e on-premises e precisa correlacionar eventos de segurança.</p>
+<div class="uc-pick">✅ <strong>Microsoft Sentinel</strong> (SIEM/SOAR) integrado com Log Analytics — coleta e correlaciona segurança de todas as fontes.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>📡 Analytics de IoT em tempo real (alto volume)</h4></div>
+<div class="uc-body"><p>Fábrica com 50.000 sensores gerando telemetria constante que precisa ser analisada.</p>
+<div class="uc-pick">✅ <strong>Azure Data Explorer</strong> — projetado para ingestion e queries de alto volume em near-real-time, com retenção de longo prazo custo-efetiva.</div></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- WELL-ARCHITECTED FRAMEWORK APROFUNDADO -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="waf">
+<div class="section-label">Módulo — Well-Architected Framework (Aprofundado)</div>
+<h2 class="section-title">Azure Well-Architected Framework — 5 Pilares em Detalhe</h2>
+<p class="section-lead">O exame cobra não apenas o nome dos pilares, mas os <strong>princípios de design</strong> dentro de cada pilar e como eles se traduzem em decisões arquiteturais concretas.</p>
+<!-- RELIABILITY -->
+<div class="waf-block">
+<div class="waf-head" style="background:#e0f2fe;">
+<span style="font-size:26px;">🔁</span>
+<div>
+<div style="font-family:'DM Mono',monospace; font-size:10px; color:#075985; letter-spacing:1px;">PILAR 01</div>
+<div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#075985;">Reliability</div>
+</div>
+</div>
+<div class="waf-body">
+<p>Garantir que o workload continue funcionando (com funcionalidade completa ou reduzida) mesmo diante de falhas. Inclui <strong>resiliência</strong> (aguentar falhas), <strong>disponibilidade</strong> (estar acessível) e <strong>recuperabilidade</strong> (voltar rapidamente).</p>
+<div class="waf-principles">
+<div class="waf-principle"><strong>Design for Business Requirements</strong>Define SLAs, RTOs e RPOs com stakeholders antes de escolher tecnologia.</div>
+<div class="waf-principle"><strong>Design for Resilience</strong>Failure mode analysis; Retry pattern; Circuit Breaker; redundância em camadas.</div>
+<div class="waf-principle"><strong>Design for Recovery</strong>DR plans testados; backups imutáveis; self-healing (VM Scale Sets + health probes).</div>
+<div class="waf-principle"><strong>Design for Operations</strong>Monitoramento robusto; alertas acionáveis; chaos testing em produção.</div>
+<div class="waf-principle"><strong>Keep it Simple</strong>Menos componentes = menos pontos de falha. Evite complexidade desnecessária.</div>
+</div>
+<div class="tip" style="margin-top:12px;"><span class="tip-icon">⚠️</span><div><div class="tip-label">Para o exame</div><p><strong>RTO</strong> = tempo máximo para voltar online. <strong>RPO</strong> = quantidade máxima de dados que pode perder. Uma solução HA falha em segundos/minutos; DR pode levar horas. Defina ambos separadamente. <strong>Availability Zones</strong> para HA regional; <strong>Region Pairs</strong> para DR geográfico.</p></div></div>
+</div>
+</div>
+<!-- SECURITY -->
+<div class="waf-block">
+<div class="waf-head" style="background:#fce7f3;">
+<span style="font-size:26px;">🛡️</span>
+<div>
+<div style="font-family:'DM Mono',monospace; font-size:10px; color:#9d174d; letter-spacing:1px;">PILAR 02</div>
+<div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#9d174d;">Security</div>
+</div>
+</div>
+<div class="waf-body">
+<p>Construir com <strong>Zero Trust</strong> ("nunca confie, sempre verifique") e a <strong>CIA Triad</strong>: Confidentiality (acesso apenas a quem deve), Integrity (dados não adulterados), Availability (sistema disponível para usuários legítimos).</p>
+<div class="waf-principles">
+<div class="waf-principle"><strong>Plan Security Readiness</strong>Segmentação de redes e identidades; plano de resposta a incidentes; práticas de dev seguro.</div>
+<div class="waf-principle"><strong>Protect Confidentiality</strong>RBAC com least privilege; classificação de dados; criptografia em repouso e em trânsito.</div>
+<div class="waf-principle"><strong>Protect Integrity</strong>Supply chain security; code signing; backups WORM (Write Once Read Many); hash de arquivos.</div>
+<div class="waf-principle"><strong>Protect Availability</strong>WAF; DDoS protection; anti-malware; patch management; segurança no processo de recovery.</div>
+<div class="waf-principle"><strong>Sustain &amp; Evolve</strong>Threat modeling periódico; penetration testing; patch e atualização contínuos; SDL reviews.</div>
+</div>
+</div>
+</div>
+<!-- COST OPTIMIZATION -->
+<div class="waf-block">
+<div class="waf-head" style="background:#d1fae5;">
+<span style="font-size:26px;">💰</span>
+<div>
+<div style="font-family:'DM Mono',monospace; font-size:10px; color:#065f46; letter-spacing:1px;">PILAR 03</div>
+<div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#065f46;">Cost Optimization</div>
+</div>
+</div>
+<div class="waf-body">
+<p>Maximizar o ROI do investimento em cloud. Não é necessariamente "gastar menos" — é <strong>gastar com inteligência</strong> alinhado às prioridades do negócio.</p>
+<div class="waf-principles">
+<div class="waf-principle"><strong>Cost Management Discipline</strong>Cost model antes de construir; budget realista com buffer; comunicação upstream.</div>
+<div class="waf-principle"><strong>Cost-Efficiency Mindset</strong>Calcular TCO completo; refinar design priorizando serviços que reduzem custo total.</div>
+<div class="waf-principle"><strong>Usage Optimization</strong>Usar tudo o que pagou; active-active vs active-passive; scale to zero quando possível.</div>
+<div class="waf-principle"><strong>Rate Optimization</strong>Reservations; Hybrid Benefit; fixed-price billing quando uso é previsível e alto.</div>
+<div class="waf-principle"><strong>Monitor &amp; Optimize</strong>Cost tracking contínuo; limpar recursos ociosos; tuning baseado em ROI real.</div>
+</div>
+<div class="info" style="margin-top:12px;"><strong>Dica de exame:</strong> <strong>Azure Reservations</strong> oferecem desconto de até 72% vs pay-as-you-go para recursos com uso previsível de 1 ou 3 anos. <strong>Azure Hybrid Benefit</strong> aplica licenças Windows/SQL Server existentes em VMs Azure. <strong>Scale to zero</strong> (Consumption plan, Container Apps) elimina custo de idle.</div>
+</div>
+</div>
+<!-- OPERATIONAL EXCELLENCE -->
+<div class="waf-block">
+<div class="waf-head" style="background:#fef3c7;">
+<span style="font-size:26px;">⚙️</span>
+<div>
+<div style="font-family:'DM Mono',monospace; font-size:10px; color:#92400e; letter-spacing:1px;">PILAR 04</div>
+<div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#92400e;">Operational Excellence</div>
+</div>
+</div>
+<div class="waf-body">
+<p>Processos consistentes e repetíveis que minimizam erros humanos e interrupções aos clientes. DevOps, automação, observabilidade e deployment seguro.</p>
+<div class="waf-principles">
+<div class="waf-principle"><strong>Embrace DevOps</strong>Ferramentas compartilhadas (Azure DevOps/Boards); blameless retrospectives; documentação centralizada.</div>
+<div class="waf-principle"><strong>Development Standards</strong>Scrum/metodologias ágeis; shift-left testing; quality gates no pipeline; métricas de velocity.</div>
+<div class="waf-principle"><strong>Observability</strong>Telemetria no código; dashboards por audiência; alertas acionáveis (sem alert fatigue).</div>
+<div class="waf-principle"><strong>Automation</strong>IaC (Bicep/Terraform); automatizar tarefas repetitivas; automação bem arquitetada (segura e confiável).</div>
+<div class="waf-principle"><strong>Safe Deployment</strong>IaC declarativo; deployments pequenos e frequentes; feature flags; progressive exposure.</div>
+</div>
+</div>
+</div>
+<!-- PERFORMANCE EFFICIENCY -->
+<div class="waf-block">
+<div class="waf-head" style="background:#ede9fe;">
+<span style="font-size:26px;">⚡</span>
+<div>
+<div style="font-family:'DM Mono',monospace; font-size:10px; color:#4c1d95; letter-spacing:1px;">PILAR 05</div>
+<div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:#4c1d95;">Performance Efficiency</div>
+</div>
+</div>
+<div class="waf-body">
+<p>Capacidade do workload de se adaptar a mudanças de demanda sem comprometer a experiência do usuário. Não é só "rápido" — é <strong>escalar para cima e liberar recursos quando não precisar</strong>.</p>
+<div class="waf-principles">
+<div class="waf-principle"><strong>Negotiate Targets</strong>Definir targets por flow, não por recurso individual. Envolver stakeholders com dados reais.</div>
+<div class="waf-principle"><strong>Meet Capacity</strong>Rightsizing; forecast de capacidade; POC para validar antes de produção.</div>
+<div class="waf-principle"><strong>Achieve &amp; Sustain</strong>Performance gates no pipeline; monitorar transações reais e sintéticas; não tratar performance como afterthought.</div>
+<div class="waf-principle"><strong>Improve Efficiency</strong>Reservar tempo para otimização (ex: 20% do sprint); novos design patterns (caching, CDN, fan-out).</div>
+</div>
+</div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Trade-offs — Ponto crítico para o exame</div><p>O exame frequentemente apresenta cenários onde você deve identificar <strong>qual pilar</strong> está sendo abordado. Lembre: <strong>Reliability</strong> = recuperar de falhas. <strong>Security</strong> = CIA Triad + Zero Trust. <strong>Cost Optimization</strong> = ROI e controle financeiro. <strong>Operational Excellence</strong> = DevOps e processos padronizados. <strong>Performance Efficiency</strong> = escalar com a demanda. Mais Reliability geralmente = mais custo. Mais Security pode = menos Performance. Toda decisão de design envolve trade-offs conscientes.</p></div></div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- COMPUTE DESIGN -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="compute-design">
+<div class="section-label">Módulo — Design Compute Solutions</div>
+<h2 class="section-title">Design de Soluções Compute</h2>
+<p class="section-lead">O exame cobra a capacidade de escolher o serviço compute certo para cada cenário. A decisão envolve nível de controle, modelo de hosting, tipo de workload e necessidade de migração.</p>
+<table class="tbl">
+<tr><th>Serviço</th><th>Modelo</th><th>Melhor para</th><th>Evitar quando</th></tr>
+<tr><td><strong>Azure Virtual Machines</strong></td><td><span class="badge b-iaas">IaaS</span></td><td>Lift &amp; shift; SO customizado; apps legadas; controle total</td><td>Você quer foco no código, não na infra</td></tr>
+<tr><td><strong>Azure Batch</strong></td><td><span class="badge b-iaas">IaaS</span></td><td>HPC; processamento paralelo massivo; simulações científicas</td><td>Workloads contínuos ou interativos</td></tr>
+<tr><td><strong>Azure App Service</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Web apps, APIs REST, mobile backends; deploy simples</td><td>Precisa de controle sobre SO ou runtime muito específico</td></tr>
+<tr><td><strong>Azure Container Instances</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Container rápido e pontual; sem necessidade de orquestração</td><td>Múltiplos containers interdependentes</td></tr>
+<tr><td><strong>Azure Container Apps</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Microserviços com autoscale; scale to zero; Dapr integration</td><td>Precisa de controle avançado do cluster Kubernetes</td></tr>
+<tr><td><strong>Azure Kubernetes Service</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Orquestração completa de containers; workloads complexos</td><td>Equipe sem expertise em Kubernetes</td></tr>
+<tr><td><strong>Azure Functions</strong></td><td><span class="badge b-srv">Serverless</span></td><td>Event-driven; código pequeno; cobrado por execução</td><td>Processos longos ou com estado (use Durable Functions)</td></tr>
+<tr><td><strong>Azure Logic Apps</strong></td><td><span class="badge b-srv">Serverless</span></td><td>Workflows de integração visual (design-first); conectores prontos</td><td>Lógica complexa que requer código; real-time strict</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Functions vs Logic Apps — Ponto crítico</div><p><strong>Azure Functions</strong> = code-first; escreve código; usa durable functions para estado. <strong>Azure Logic Apps</strong> = design-first; GUI de workflows; usa conectores prontos (100+ serviços). Functions é melhor para lógica complexa; Logic Apps para integração B2B e automação sem código.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">VM Sizing — Classificações</h3>
+<div class="grid-3">
+<div class="card"><div class="card-title">⚖️ General Purpose</div><p>CPU/memória equilibrados. Desenvolvimento, testes, servidores web com tráfego médio.</p></div>
+<div class="card"><div class="card-title">🔥 Compute Optimized</div><p>Alta proporção CPU/memória. Servidores web de tráfego alto, batch processing, app servers.</p></div>
+<div class="card"><div class="card-title">🧠 Memory Optimized</div><p>Alta proporção memória/CPU. Bancos de dados relacionais, caches grandes, analytics in-memory.</p></div>
+<div class="card"><div class="card-title">💾 Storage Optimized</div><p>Alto IOPS e throughput de disco. VMs que rodam bancos de dados.</p></div>
+<div class="card"><div class="card-title">🎮 GPU</div><p>Rendering pesado, deep learning, model training e inferencing.</p></div>
+<div class="card"><div class="card-title">⚡ HPC</div><p>CPUs mais rápidas com redes de alta throughput. Simulações científicas complexas.</p></div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- APPLICATION ARCHITECTURE -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="apparch">
+<div class="section-label">Módulo — Design Application Architecture</div>
+<h2 class="section-title">Arquitetura de Aplicações</h2>
+<p class="section-lead">Mensagens, eventos, APIs, caching e deployment são os blocos de construção de aplicações cloud-native. O exame testa sua capacidade de escolher o serviço certo para cada padrão de comunicação.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Mensagens vs Eventos</h3>
+<div class="compare">
+<div class="compare-side">
+<h4>📨 Mensagens</h4>
+<ul>
+<li>Contém os dados em si (não só referência)</li>
+<li>Sender espera que o receiver processe de forma específica</li>
+<li>Comunicação garantida; integridade depende de ambos</li>
+<li>Ex: enviar arquivo de vídeo para processamento</li>
+</ul>
+</div>
+<div class="compare-side">
+<h4>📡 Eventos</h4>
+<ul>
+<li>Notificação leve de que algo aconteceu</li>
+<li>Publisher não tem expectativa sobre o que o receiver fará</li>
+<li>Fan-out: um evento pode ter múltiplos subscribers</li>
+<li>Ex: "novo arquivo foi criado no blob storage"</li>
+</ul>
+</div>
+</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:20px 0 12px;">Escolha do Serviço de Mensageria</h3>
+<table class="tbl">
+<tr><th>Serviço</th><th>Tipo</th><th>Use quando…</th></tr>
+<tr><td><strong>Azure Queue Storage</strong></td><td>Mensagem</td><td>Fila simples; precisar de audit trail; queue &gt; 80GB; tracking de progresso por mensagem</td></tr>
+<tr><td><strong>Azure Service Bus (Queue)</strong></td><td>Mensagem</td><td>Enterprise messaging; at-most-once ou at-least-once delivery; mensagens &gt; 64KB; transações</td></tr>
+<tr><td><strong>Azure Service Bus (Topics)</strong></td><td>Mensagem + Fan-out</td><td>Múltiplos receivers para a mesma mensagem; comportamento de fila com múltiplos destinos</td></tr>
+<tr><td><strong>Azure Event Grid</strong></td><td>Evento (reativo)</td><td>React a mudanças de estado; serverless event-driven; fan-out; discrete events</td></tr>
+<tr><td><strong>Azure Event Hubs</strong></td><td>Evento (streaming)</td><td>Big data streaming; telemetria de IoT; milhões de eventos por segundo; retenção de stream</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Event Grid</strong> = eventos discretos, reactive programming, 1:N subscribers. <strong>Event Hubs</strong> = big data pipeline, streaming em série, pull model. <strong>Service Bus</strong> = mensagens de alto valor, transações, garantia de entrega. Um e-commerce pode usar os três: Service Bus para processar pedidos, Event Hubs para telemetria do site, Event Grid para "item foi enviado".</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Caching — Azure Managed Redis</h3>
+<div class="grid-2">
+<div class="card"><div class="card-title">📦 Cache-Aside (Lazy Loading)</div><p>App checa o cache primeiro. Se não encontrar (cache miss), busca do BD e popula o cache. Ideal para dados que mudam raramente.</p></div>
+<div class="card"><div class="card-title">🌐 Content Cache</div><p>Conteúdo estático de páginas web (headers, footers, banners) servido do cache. Reduz carga nos servidores de origem.</p></div>
+<div class="card"><div class="card-title">🛒 Session Store</div><p>Armazenar dados de sessão de usuário (carrinho de compras, preferências) em Redis em vez de banco de dados relacional.</p></div>
+<div class="card"><div class="card-title">📋 Job Queue</div><p>Redis como fila distribuída para operações demoradas que devem ser processadas de forma assíncrona.</p></div>
+</div>
+<div class="warn"><strong>Importante:</strong> <strong>Azure Cache for Redis será descontinuado</strong> (bloqueado para novos clientes a partir de abril de 2026, retirado em outubro de 2028). Use <strong>Azure Managed Redis</strong> para novos projetos — mesmo modelo, nova plataforma baseada no Redis Enterprise Stack.</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">API Management &amp; App Configuration</h3>
+<div class="grid-2">
+<div class="card card-accent"><div class="card-title">🚪 Azure API Management</div><p>Front door para todas as APIs da organização. <strong>Não hospeda</strong> as APIs — atua como proxy/gateway. Centraliza segurança, rate limiting, autenticação, analytics e versionamento. Use quando: muitas APIs, mudanças frequentes, overhead administrativo alto.</p>
+<div class="tags"><span class="tag">V2 tiers = provisionamento rápido</span><span class="tag">Premium v2 = Workspaces</span></div>
+</div>
+<div class="card card-accent"><div class="card-title">⚙️ Azure App Configuration</div><p>Serviço centralizado para gerenciar <strong>feature flags</strong> e <strong>configurações de aplicação</strong>. Permite mudar comportamento da app sem redeploy. Suporta snapshots (captura imutável de configurações para rollback) e geo-replication.</p>
+<div class="tags"><span class="tag">Feature flags</span><span class="tag">Config centralizado</span><span class="tag">Rollback via snapshots</span></div>
+</div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- NETWORK -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="network">
+<div class="section-label">Módulo — Design Network Solutions</div>
+<h2 class="section-title">Soluções de Rede</h2>
+<p class="section-lead">Redes no Azure envolvem conectividade, roteamento, segmentação e proteção. O exame testa o conhecimento de topologias e load balancers para cenários globais e regionais.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Topologias de Rede</h3>
+<table class="tbl">
+<tr><th>Padrão</th><th>Quando usar</th><th>Limitação</th></tr>
+<tr><td><strong>Single VNet</strong></td><td>Workload simples em uma única região; todos os serviços juntos</td><td>Não escala para múltiplas regiões; sem isolamento entre workloads</td></tr>
+<tr><td><strong>Multiple VNets with Peering</strong></td><td>Múltiplas regiões ou apps separadas que precisam comunicar</td><td>Peering não é transitivo — VNet A-B e B-C não comunica A-C automaticamente</td></tr>
+<tr><td><strong>Hub-Spoke</strong></td><td>Workloads múltiplos com serviços compartilhados (identity, firewall) no hub</td><td>Latência do tráfego passando pelo hub; custo do hub</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>VNet Peering não é transitivo</strong> — se A peer com B e B peer com C, A não se comunica com C automaticamente. Para topologia Hub-Spoke, tráfego entre spokes passa pelo hub e requer Azure Firewall ou NVA no hub para roteamento. <strong>A partir de 31 de março de 2026</strong>, novas VNets não recebem acesso outbound padrão à internet — é necessário configurar NAT Gateway ou Azure Firewall explicitamente.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Conectividade Híbrida (On-Premises → Azure)</h3>
+<table class="tbl">
+<tr><th>Solução</th><th>Tráfego</th><th>Latência</th><th>Quando usar</th></tr>
+<tr><td><strong>Azure VPN Gateway</strong></td><td>Criptografado pela internet pública</td><td>Variável</td><td>Conexão híbrida básica; custo baixo; workloads não críticos</td></tr>
+<tr><td><strong>Azure ExpressRoute</strong></td><td>Conexão privada dedicada (não passa pela internet)</td><td>Baixa e previsível</td><td>Workloads críticos; alta largura de banda; compliance de dados</td></tr>
+<tr><td><strong>ExpressRoute + VPN failover</strong></td><td>ExpressRoute principal; VPN como backup</td><td>Baixa (principal)</td><td>Alta disponibilidade de conectividade híbrida</td></tr>
+<tr><td><strong>Azure Virtual WAN</strong></td><td>Microsoft backbone + hub gerenciado</td><td>Baixa</td><td>Muitos branches; conectividade branch-to-branch; simplificar gestão de hub</td></tr>
+</table>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Load Balancers — Comparativo</h3>
+<table class="tbl">
+<tr><th>Serviço</th><th>Escopo</th><th>Camada</th><th>Use quando…</th></tr>
+<tr><td><strong>Azure Load Balancer</strong></td><td>Regional</td><td>L4 (TCP/UDP)</td><td>Balancear VMs dentro de uma região; tráfego não-HTTP; latência mínima</td></tr>
+<tr><td><strong>Azure Application Gateway</strong></td><td>Regional</td><td>L7 (HTTP/HTTPS)</td><td>Web apps com path-based routing, WAF, TLS termination, multi-site hosting</td></tr>
+<tr><td><strong>Azure Front Door</strong></td><td>Global</td><td>L7 (HTTP/HTTPS)</td><td>Apps globais com CDN, WAF, failover automático entre regiões, edge caching</td></tr>
+<tr><td><strong>Azure Traffic Manager</strong></td><td>Global</td><td>DNS</td><td>Roteamento DNS global por performance, prioridade, geolocalização ou peso</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Front Door</strong> vs <strong>Traffic Manager</strong>: Front Door opera na camada de aplicação (L7) e faz inspeção/modificação de HTTP; Traffic Manager é DNS-based e não inspeciona tráfego — apenas direciona DNS. Para sites HTTP/HTTPS globais use Front Door. Para multi-region com protocolos não-HTTP use Traffic Manager. <strong>Front Door (classic) será descontinuado em março de 2027</strong> — use Standard/Premium.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Proteção de Rede</h3>
+<div class="grid-2">
+<div class="card card-accent"><div class="card-title">🛡️ Azure DDoS Protection</div><p><strong>Network Protection</strong>: plano por VNet, cobre múltiplos recursos, inclui DDoS Rapid Response e garantia de custo. <strong>IP Protection</strong>: pay-per-IP, sem plano, para workloads individuais.</p></div>
+<div class="card card-accent"><div class="card-title">🔥 Azure Firewall (3 tiers)</div><p><strong>Basic</strong>: não recomendado para produção. <strong>Standard</strong>: firewall completo, FQDN filtering, threat intelligence. <strong>Premium</strong>: TLS inspection, IDPS com 67k+ assinaturas, escala até 100 Gbps, PCI DSS compliance.</p></div>
+<div class="card card-accent"><div class="card-title">🔒 Azure Private Link</div><p>Acessa serviços PaaS (Storage, SQL, App Services) via endpoint privado dentro da sua VNet. Tráfego nunca sai para a internet pública — usa o backbone da Microsoft.</p></div>
+<div class="card card-accent"><div class="card-title">🌐 Web Application Firewall (WAF)</div><p>Disponível no Application Gateway e Front Door. Protege contra OWASP Top 10 (SQL injection, XSS, etc.). Modo Detection (log) ou Prevention (bloquear).</p></div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- MIGRATIONS -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="migration">
+<div class="section-label">Módulo — Design Migrations</div>
+<h2 class="section-title">Design de Migrações</h2>
+<p class="section-lead">Migrar para o Azure segue um processo estruturado com 4 estágios e múltiplas estratégias dependendo de quão profunda é a transformação desejada.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Framework de Migração — 4 Estágios</h3>
+<div class="phases">
+<div class="phase"><span class="phase-n">1</span><h4>ASSESS</h4><p>Inventariar workloads, mapa de dependências, estimativa de custo (TCO Calculator)</p></div>
+<div class="phase"><span class="phase-n">2</span><h4>MIGRATE</h4><p>Criar infra target, migrar workloads (pilot primeiro), descomissionar on-premises</p></div>
+<div class="phase"><span class="phase-n">3</span><h4>OPTIMIZE</h4><p>Analisar custos migrados, aplicar recomendações do Azure Advisor, rightsizing</p></div>
+<div class="phase"><span class="phase-n">4</span><h4>MONITOR</h4><p>Azure Monitor + Application Insights + Microsoft Sentinel para saúde e segurança</p></div>
+</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Estratégias de Migração (os 4 R's principais)</h3>
+<table class="tbl">
+<tr><th>Estratégia</th><th>Também chamada</th><th>Mudança de código</th><th>Quando usar</th></tr>
+<tr><td><strong>Rehost</strong></td><td>Lift &amp; Shift</td><td>Nenhuma</td><td>Migrar rapidamente; app legada; sem tempo para refactor</td></tr>
+<tr><td><strong>Refactor</strong></td><td>Repackaging</td><td>Mínima</td><td>Conectar a PaaS (ex: SQL Server → Azure SQL Managed Instance)</td></tr>
+<tr><td><strong>Rearchitect</strong></td><td>—</td><td>Significativa</td><td>Quebrar monólito em microserviços; maximizar cloud-native</td></tr>
+<tr><td><strong>Rebuild</strong></td><td>—</td><td>Completa (do zero)</td><td>App sem valor técnico atual; reescrever com cloud-native technologies</td></tr>
+</table>
+<div class="info">Além dos 4, há: <strong>Replace</strong> (trocar por SaaS: ERP → Dynamics 365), <strong>Retain</strong> (manter on-premises por ora), <strong>Retire</strong> (desativar) e <strong>Modernize</strong> (melhorar workloads já na cloud).</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Ferramentas de Migração</h3>
+<table class="tbl">
+<tr><th>Ferramenta</th><th>O que faz</th><th>Tipo de workload</th></tr>
+<tr><td><strong>Azure Migrate</strong></td><td>Hub central: discovery, assessment e migração de VMs, DBs, web apps, VDI</td><td>Servidores, bancos de dados, web apps, desktops virtuais</td></tr>
+<tr><td><strong>Azure Database Migration Service</strong></td><td>Migra bancos de dados on-premises para Azure SQL, MySQL, PostgreSQL, Cosmos DB</td><td>Bancos de dados relacionais e NoSQL</td></tr>
+<tr><td><strong>Azure Storage Mover</strong></td><td>Migra arquivos e pastas para Azure Storage com mínimo downtime</td><td>Dados não-estruturados (NFS/SMB shares)</td></tr>
+<tr><td><strong>Azure Data Box</strong></td><td>Dispositivo físico (até 525 TB) para migração offline de grandes volumes</td><td>Dados grandes quando rede insuficiente (&gt;40 TB)</td></tr>
+<tr><td><strong>Azure Resource Mover</strong></td><td>Move recursos Azure entre subscriptions, resource groups e regiões</td><td>Reorganização pós-migração</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Database Migration Service</strong>: migração <strong>offline</strong> exige parar o servidor; migração <strong>online</strong> usa sincronização contínua minimizando downtime. <strong>SQL Server → Azure SQL Database</strong>: apenas offline. <strong>SQL Server → SQL Managed Instance ou SQL Server na VM</strong>: online ou offline. Use <strong>Azure Data Box</strong> quando upload pela rede demoraria semanas ou há problemas de banda.</p></div></div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- DATA STORAGE -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="data">
+<div class="section-label">Módulo — Design Data Storage</div>
+<h2 class="section-title">Design de Armazenamento de Dados</h2>
+<p class="section-lead">O exame testa a escolha entre soluções de dados relacionais, não-relacionais e de integração de dados para diferentes cenários de workload.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Dados Relacionais — Comparativo Azure SQL</h3>
+<table class="tbl">
+<tr><th>Opção</th><th>Modelo</th><th>Ideal para</th><th>Diferencial</th></tr>
+<tr><td><strong>Azure SQL Database</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Apps modernas cloud-native; serverless; Hyperscale (até 128 TB)</td><td>Único que suporta serverless compute e bases &gt;100 TB com Hyperscale</td></tr>
+<tr><td><strong>Azure SQL Managed Instance</strong></td><td><span class="badge b-paas">PaaS</span></td><td>Lift-and-shift sem redesenho; instâncias SQL com CLR, Agent, Service Broker</td><td>Compatibilidade máxima com SQL Server on-premises</td></tr>
+<tr><td><strong>SQL Server na Azure VM</strong></td><td><span class="badge b-iaas">IaaS</span></td><td>Acesso ao SO; versões específicas do SQL; SSIS/SSRS/SSAS</td><td>Controle total; suporte a versões antigas do SQL Server</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p><strong>Service Tiers de SQL Database:</strong> <strong>General Purpose</strong> = armazenamento remoto, workloads padrão. <strong>Business Critical</strong> = Always On AG embutido, SSDs locais, réplica legível grátis, mais caro. <strong>Hyperscale</strong> = para bases até 128 TB, snapshots instantâneos, restore em minutos. <strong>Criptografia:</strong> TDE (at rest) ativado por padrão; TLS 1.2+ (in transit) obrigatório; Dynamic Data Masking para dados em uso.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Dados Não-Relacionais</h3>
+<table class="tbl">
+<tr><th>Serviço</th><th>Tipo de dado</th><th>Quando usar</th></tr>
+<tr><td><strong>Azure Blob Storage</strong></td><td>Objetos binários/texto (imagens, vídeos, backups)</td><td>Grande escala de dados não estruturados; analytics; streaming de mídia</td></tr>
+<tr><td><strong>Azure Files</strong></td><td>File shares (SMB/NFS)</td><td>Substituir file servers on-premises; acesso de múltiplos sistemas operacionais</td></tr>
+<tr><td><strong>Azure Cosmos DB</strong></td><td>NoSQL multi-model (JSON, Graph, Table, Column)</td><td>Apps globais com baixíssima latência; escala horizontal massiva; múltiplas APIs</td></tr>
+<tr><td><strong>Azure Table Storage</strong></td><td>NoSQL estruturado (key-value)</td><td>Dados estruturados simples; menos recursos que Cosmos DB; custo menor</td></tr>
+<tr><td><strong>Azure Managed Disks</strong></td><td>Block storage (discos de VM)</td><td>Discos de sistema operacional e dados para VMs</td></tr>
+</table>
+<div class="info"><strong>Cosmos DB vs Table Storage:</strong> Cosmos DB oferece latência de milissegundo único, distribuição global automática, indexação automática completa e múltiplos níveis de consistência. Table Storage é mais barato mas sem esses recursos. Apps feitas para Table Storage migram para Cosmos DB for Table com poucas alterações de código.</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Integração de Dados</h3>
+<table class="tbl">
+<tr><th>Serviço</th><th>Propósito</th><th>Quando usar</th></tr>
+<tr><td><strong>Azure Data Factory</strong></td><td>ETL/ELT cloud-based; pipelines de movimento e transformação de dados</td><td>Orquestrar movement entre fontes heterogêneas; 100+ connectors</td></tr>
+<tr><td><strong>Azure Data Lake Storage Gen2</strong></td><td>Repositório de dados em formato nativo para big data analytics</td><td>Grandes volumes de dados estruturados, semi e não-estruturados; Hadoop-compatible</td></tr>
+<tr><td><strong>Azure Databricks</strong></td><td>Apache Spark gerenciado para big data e ML</td><td>Data engineers + data scientists colaborando; batch e streaming; ML models</td></tr>
+<tr><td><strong>Azure Synapse Analytics</strong></td><td>Analytics enterprise unificado (SQL + Spark + Pipelines)</td><td>Data warehouse + big data analytics + ML numa plataforma. Microsoft recomenda <strong>Microsoft Fabric</strong> para novos projetos.</td></tr>
+<tr><td><strong>Azure Stream Analytics</strong></td><td>Analytics em tempo real de streams (IoT, logs, clickstreams)</td><td>Detecção de fraude, alertas em tempo real, dashboards live, geolocalização</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Hot, Warm e Cold data paths — Ponto crítico</div><p><strong>Hot path</strong>: processamento em segundos ou menos; alertas em tempo real; Azure Stream Analytics. <strong>Warm path</strong>: near real-time; subset recente de dados; análises de curto prazo; Azure Cosmos DB, SQL Database. <strong>Cold path</strong>: dados históricos ou de compliance raramente acessados; batch processing; Azure Blob Storage Archive, Data Lake, Azure Data Factory.</p></div></div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- HA & DR -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="hadr">
+<div class="section-label">Módulo — High Availability &amp; Disaster Recovery</div>
+<h2 class="section-title">Alta Disponibilidade e Recuperação de Desastres</h2>
+<p class="section-lead">HADR é sobre garantir que workloads sobrevivam a falhas. O design correto depende de definir RTO e RPO antes de escolher a tecnologia.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">RTO vs RPO</h3>
+<div class="compare">
+<div class="compare-side">
+<h4>⏱️ RTO — Recovery Time Objective</h4>
+<ul>
+<li>Tempo máximo aceitável de indisponibilidade</li>
+<li>Define: "quanto tempo posso ficar offline?"</li>
+<li>HA: segundos a minutos</li>
+<li>DR: horas ou mais</li>
+<li>Define velocidade da solução de failover</li>
+</ul>
+</div>
+<div class="compare-side">
+<h4>📊 RPO — Recovery Point Objective</h4>
+<ul>
+<li>Máxima perda de dados aceitável</li>
+<li>Define: "quantos dados posso perder?"</li>
+<li>RPO = 0: sincronização síncrona necessária</li>
+<li>RPO = 15 min: backup a cada 15 min é suficiente</li>
+<li>Define frequência de backup/replicação</li>
+</ul>
+</div>
+</div>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Ponto crítico para o exame</div><p>O <strong>RTO geral é determinado pelo componente mais lento para recuperar</strong>. Se SQL Server recupera em 5 minutos mas os app servers demoram 20 minutos, o RTO total é 20 minutos. Defina RTO e RPO <strong>separadamente para HA e DR</strong> — são cenários muito diferentes. Documente e revise periodicamente.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Opções HADR para IaaS (SQL Server em VM)</h3>
+<table class="tbl">
+<tr><th>Feature</th><th>Protege</th><th>Uso típico</th><th>Características</th></tr>
+<tr><td><strong>Always On Availability Groups (AG)</strong></td><td>Database</td><td>HA e DR; mais popular</td><td>Múltiplas cópias; sem shared storage; failover rápido; réplica legível para reports</td></tr>
+<tr><td><strong>Always On Failover Cluster Instance (FCI)</strong></td><td>Instance</td><td>HA dentro de região</td><td>Requer shared storage (Azure Shared Disk, Premium File Share); protege instance completa</td></tr>
+<tr><td><strong>Log Shipping</strong></td><td>Database</td><td>DR simples</td><td>Backup + cópia + restore; tolerante a redes fracas; alguns dados podem se perder</td></tr>
+<tr><td><strong>Azure Site Recovery</strong></td><td>VM inteira</td><td>DR de VM completa</td><td>Não é database-aware; RTO ~2h; pode não atender RPO granular de dados SQL</td></tr>
+</table>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Opções HADR para PaaS (Azure SQL Database / Managed Instance)</h3>
+<div class="grid-2">
+<div class="card card-accent"><div class="card-title">🌐 Active Geo-Replication</div><p>Disponível apenas para <strong>Azure SQL Database</strong>. Cria réplicas legíveis em até 4 regiões. Failover manual. Réplicas podem ser usadas para reporting, reduzindo carga da primary.</p></div>
+<div class="card card-accent"><div class="card-title">🔄 Auto-Failover Groups</div><p>Para <strong>SQL Database e SQL Managed Instance</strong>. Agrupa múltiplos bancos com failover automático e um único endpoint de conexão (listener). Apps não precisam mudar a connection string após failover.</p></div>
+<div class="card card-accent"><div class="card-title">⚡ Availability Zones para SQL</div><p>Azure SQL Database pode ser deployado em Availability Zones para proteção contra falha de datacenter dentro de uma região. Business Critical tier tem este recurso por padrão.</p></div>
+<div class="card card-accent"><div class="card-title">🛡️ ADR — Accelerated Database Recovery</div><p>Ativado por padrão no Azure SQL. Torna rollback de transações instântaneo e acelera recovery do banco após falha. É um fator chave no SLA de 99,99%.</p></div>
+</div>
+</section>
+<!-- ══════════════════════════════════════════ -->
+<!-- BACKUP & DISASTER RECOVERY -->
+<!-- ══════════════════════════════════════════ -->
+<section class="section" id="backup">
+<div class="section-label">Módulo — Backup &amp; Disaster Recovery</div>
+<h2 class="section-title">Backup e Recuperação de Desastres</h2>
+<p class="section-lead">Azure Backup e Azure Site Recovery formam o backbone de BCDR no Azure. O exame testa o design correto para cada tipo de workload.</p>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:0 0 12px;">Azure Backup — Visão Geral</h3>
+<div class="grid-2">
+<div class="card"><div class="card-title">🏦 Recovery Services Vault</div><p>Usado tanto para Azure Backup quanto para Azure Site Recovery. Suporta VMs, SQL em VMs, SAP HANA, Files, on-premises via MARS agent. Configura redundância (LRS, ZRS, GRS).</p></div>
+<div class="card"><div class="card-title">💼 Backup Vault</div><p>Novo tipo de vault, apenas para Azure Backup. Usado para Blob Storage backup, Azure Disks e Azure Database for PostgreSQL. <strong>Não</strong> suporta Site Recovery.</p></div>
+</div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Backup por Tipo de Recurso</h3>
+<table class="tbl">
+<tr><th>Recurso</th><th>Solução de Backup</th><th>Destaque</th></tr>
+<tr><td><strong>Azure VMs</strong></td><td>Azure Backup (Recovery Services Vault)</td><td>Enhanced policy: backups a cada 4h, suporte a discos Ultra e Premium SSD v2, snapshots ZRS</td></tr>
+<tr><td><strong>Azure Blob Storage</strong></td><td>Operational backup (contínuo) + Soft Delete + Versioning</td><td>Backup operacional = sem precisar agendar; dados ficam na storage account, não no vault</td></tr>
+<tr><td><strong>Azure Files</strong></td><td>Vaulted backup (recomendado) ou Snapshot backup</td><td>Vaulted protege contra exclusão da storage account e ransomware; retenção até 10 anos</td></tr>
+<tr><td><strong>Azure SQL Database</strong></td><td>Backups automáticos (Full semanal, Differential 12-24h, Transaction log 5-10 min)</td><td>PITR (Point-in-Time Restore) até 35 dias; Long-Term Retention (LTR) até 10 anos</td></tr>
+<tr><td><strong>On-premises</strong></td><td>MARS agent ou MABS (Microsoft Azure Backup Server)</td><td>Backup de arquivos, pastas e estado do sistema para o Azure sem precisar de Azure VM</td></tr>
+</table>
+<div class="tip"><span class="tip-icon">⚠️</span><div><div class="tip-label">Pontos críticos para o exame</div><p><strong>Blob soft delete</strong>: período de retenção de 1 a 365 dias (padrão = 7 dias). <strong>Point-in-time restore</strong> para block blobs: protege contra deleção ou corrupção acidental durante o período de retenção. <strong>Immutable storage (WORM)</strong>: dados não podem ser modificados ou deletados pelo período configurado — use para compliance. <strong>Cross Region Restore (CRR)</strong>: restaurar VM de região secundária para drills de compliance ou após desastre na primária.</p></div></div>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Azure Site Recovery</h3>
+<table class="tbl">
+<tr><th>Capacidade</th><th>Detalhe</th></tr>
+<tr><td>Replica Azure VMs entre regiões</td><td>Primary → Secondary region para DR completo</td></tr>
+<tr><td>Replica VMs on-premises para Azure</td><td>Hyper-V ou VMware → Azure (failover no cloud)</td></tr>
+<tr><td>RTO</td><td>~2 horas (SLO mensal)</td></tr>
+<tr><td>RPO</td><td>Varia; pode não atender RPO granular de dados SQL (não é database-aware)</td></tr>
+<tr><td>Recovery Plans</td><td>Automatizar ordem de failover de múltiplas VMs com scripts e manual actions</td></tr>
+<tr><td>Test Failover</td><td>Testar DR sem impactar replicação em curso</td></tr>
+<tr><td>Integração com Azure Backup</td><td>Site Recovery (workload continuity) + Azure Backup (data protection) são complementares</td></tr>
+</table>
+<h3 style="font-family:'Fraunces',serif; font-size:18px; margin:24px 0 12px;">Casos de Uso — Backup &amp; DR</h3>
+<div class="grid-2">
+<div class="uc">
+<div class="uc-head"><h4>💾 Proteger banco SQL contra corrupção acidental</h4></div>
+<div class="uc-body"><p>DBA apaga dados por engano às 14h30. RPO = máximo 1 hora de perda de dados.</p>
+<div class="uc-pick">✅ <strong>Azure SQL Automatic Backups + PITR</strong> — transaction logs a cada 5-10 min permitem restaurar para qualquer ponto nos últimos 35 dias.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>🌍 DR para VMs em caso de falha regional</h4></div>
+<div class="uc-body"><p>Aplicação crítica em East US. RTO = 4 horas. Precisa sobreviver a outage regional completo.</p>
+<div class="uc-pick">✅ <strong>Azure Site Recovery</strong> replicando de East US para West US + Recovery Plan com ordem de failover automatizada.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>📁 Proteger file shares contra ransomware</h4></div>
+<div class="uc-body"><p>Dados de arquivos precisam sobreviver a ransomware mesmo que o storage account seja deletado.</p>
+<div class="uc-pick">✅ <strong>Azure Files Vaulted Backup</strong> — armazena backup offsite no vault, protegendo contra deleção da storage account e ataques ransomware.</div></div>
+</div>
+<div class="uc">
+<div class="uc-head"><h4>🔒 Dados de compliance que não podem ser alterados</h4></div>
+<div class="uc-body"><p>Regulatório exige que logs de auditoria sejam preservados por 7 anos sem possibilidade de alteração.</p>
+<div class="uc-pick">✅ <strong>Azure Blob Storage com Immutable Storage (WORM)</strong> + time-based retention policy de 7 anos.</div></div>
+</div>
+</div>
+</section>
+
+
+</main>
+
+<footer style="background:#0f1923; color:rgba(255,255,255,0.45); text-align:center; padding:24px; font-size:12.5px;">
+  Guia Completo AZ-305 · Azure Fundamentals &amp; Design de Soluções · Todos os nomes de serviços são marcas registradas da Microsoft Corporation.
+</footer>
+
+</body>
+</html>
